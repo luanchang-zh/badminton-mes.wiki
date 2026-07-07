@@ -15,7 +15,7 @@
 | ------------------ | -------------------- | -------------------------------------- |
 | JDK                | 21 LTS               | 使用 JDK 21 最新稳定补丁版本，例如 21.0.x。          |
 | Java 语言级别          | 21                   | `source`、`target`、`release` 统一为 21。    |
-| Spring Boot        | 4.1.0                | 采用 Spring Boot 4.1.x 稳定主线，初始基线为 4.1.0。 |
+| Spring Boot        | 4.0.7                | 采用 Spring Boot 4.1.x 稳定主线，初始基线为 4.1.0。 |
 | Spring Framework   | 由 Spring Boot BOM 管理 | 不手动覆盖 Spring Framework 版本。             |
 | Maven              | 3.9.11               | 通过 Maven Wrapper 固定构建工具版本。             |
 | Vue                | 3.5.39               | 采用 Vue 3 当前稳定主线。                       |
@@ -48,7 +48,7 @@
 - `BACKEND-002` **强制** Spring Boot 使用 4.1.x 稳定主线，项目初始基线版本为 4.1.0；Spring Framework、Jackson、Tomcat/Jetty/Undertow、Logback、JUnit 等 Spring 生态依赖默认由 Spring Boot BOM 仲裁。
   - 说明：不要手动混用 Spring Framework 6.x/7.x 或不同 Spring Boot 大版本依赖，避免运行期类冲突和 Jakarta EE API 不兼容。
 - `BACKEND-003` **强制** 后端 Web/API 使用 Jakarta 命名空间，不再使用 `javax.`* 旧包名。
-  - 说明：Spring Boot 4 基于 Jakarta EE 新基线，Servlet、Validation、Persistence 等相关 API 应使用 `jakarta.*`。
+  - 说明：Spring Boot 4 基于 Jakarta EE 新基线，Servlet、Validation、Persistence 等相关 API 应使用 `jakarta.`*。
 - `BACKEND-004` **推荐** 构建工具优先使用 Maven Wrapper，并采用 Maven 3.9.x 或更高稳定版本。
   - 说明：如果项目后续改用 Gradle，需要同步写明 Gradle Wrapper 版本和 Java toolchain 配置。
 - `BACKEND-005` **推荐** 后端基础依赖默认包括 Spring Web、Spring Validation、Spring AOP、Spring JDBC 或 ORM 适配、MySQL Connector/J、测试 Starter、日志门面与必要的配置处理器。
@@ -148,3 +148,4 @@ public class AsyncExecutorConfiguration {
 - `AGENT-001` **强制** 任何涉及脚手架、依赖、构建配置、Java 代码、Vue 代码或 MySQL 设计的任务，必须先读取本文件再开始实现。
 - `AGENT-002` **强制** 如果用户要求的版本与本文件冲突，先按用户要求执行，并在完成时提示是否需要同步更新本约束。
 - `AGENT-003` **推荐** 生成项目骨架时同步输出版本说明，例如 README、后端 `pom.xml` 属性、前端 `package.json` engines 字段和数据库初始化说明。
+
