@@ -11,24 +11,24 @@
 以下版本作为当前项目框架构建的默认稳定基线。对 JDK、Node.js、pnpm 这类会持续发布安全补丁的运行时或工具，锁定主版本/LTS 线，安装时使用该主线下最新稳定补丁版本。
 
 
-| 技术项                | 项目基线版本               | 约束说明                                   |
-| ------------------ | -------------------- | -------------------------------------- |
-| JDK                | 21 LTS               | 使用 JDK 21 最新稳定补丁版本，例如 21.0.x。          |
-| Java 语言级别          | 21                   | `source`、`target`、`release` 统一为 21。    |
-| Spring Boot        | 4.0.7                | 采用 Spring Boot 4.1.x 稳定主线，初始基线为 4.1.0。 |
-| Spring Framework   | 由 Spring Boot BOM 管理 | 不手动覆盖 Spring Framework 版本。             |
-| Maven              | 3.9.11               | 通过 Maven Wrapper 固定构建工具版本。             |
-| Vue                | 3.5.39               | 采用 Vue 3 当前稳定主线。                       |
-| Vite               | 8.1.3                | 采用 Vite 当前稳定主线。                        |
-| @vitejs/plugin-vue | 6.0.7                | 与 Vite 8 和 Vue 3 配套。                   |
-| TypeScript         | 6.0.3                | 前端工程使用 TypeScript 当前稳定版，不使用 beta/rc。   |
-| Node.js            | 24 LTS               | 使用 Node.js 24 最新稳定补丁版本。                |
-| pnpm               | 11.10.0              | 通过 Corepack 或 `packageManager` 字段固定。   |
-| Vue Router         | 4.6.4                | 采用 Vue Router 4.x 成熟稳定线；不默认升级到 5.x。    |
-| Pinia              | 3.0.4                | 作为默认状态管理方案。                            |
-| Element Plus       | 2.14.2               | 管理后台默认 UI 组件库。                         |
-| ECharts            | 6.1.0                | 图表按需引入。                                |
-| MySQL              | 8.4 LTS              | 默认数据库基线，兼容 MySQL 8.0 部署环境。             |
+| 技术项                | 项目基线版本               | 约束说明                                  |
+| ------------------ | -------------------- | ------------------------------------- |
+| JDK                | 21 LTS               | 使用 JDK 21 最新稳定补丁版本，例如 21.0.x。         |
+| Java 语言级别          | 21                   | `source`、`target`、`release` 统一为 21。   |
+| Spring Boot        | 4.0.7                | 采用 Spring Boot 4.0.x稳定主线，初始基线为 4.0.7。 |
+| Spring Framework   | 由 Spring Boot BOM 管理 | 不手动覆盖 Spring Framework 版本。            |
+| Maven              | 3.9.11               | 通过 Maven Wrapper 固定构建工具版本。            |
+| Vue                | 3.5.39               | 采用 Vue 3 当前稳定主线。                      |
+| Vite               | 8.1.3                | 采用 Vite 当前稳定主线。                       |
+| @vitejs/plugin-vue | 6.0.7                | 与 Vite 8 和 Vue 3 配套。                  |
+| TypeScript         | 6.0.3                | 前端工程使用 TypeScript 当前稳定版，不使用 beta/rc。  |
+| Node.js            | 24 LTS               | 使用 Node.js 24 最新稳定补丁版本。               |
+| pnpm               | 11.10.0              | 通过 Corepack 或 `packageManager` 字段固定。  |
+| Vue Router         | 4.6.4                | 采用 Vue Router 4.x 成熟稳定线；不默认升级到 5.x。   |
+| Pinia              | 3.0.4                | 作为默认状态管理方案。                           |
+| Element Plus       | 2.14.2               | 管理后台默认 UI 组件库。                        |
+| ECharts            | 6.1.0                | 图表按需引入。                               |
+| MySQL              | 8.4 LTS              | 默认数据库基线，兼容 MySQL 8.0 部署环境。            |
 
 
 ## 一、总体基线
