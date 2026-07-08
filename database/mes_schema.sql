@@ -1,10 +1,9 @@
 -- =====================================================================
 -- 羽毛球 MES 数据库建表脚本(由 mes_table_design.csv / mes_index_design.csv 生成)
 -- MySQL 8.0 / InnoDB / utf8mb4
--- 规范:《Java开发手册(黄山版)》建表规约;经项目约定允许使用外键(单体低并发)
+-- 规范:《Java开发手册(黄山版)》建表规约;表间业务关系由应用层校验
 -- =====================================================================
 SET NAMES utf8mb4;
-SET FOREIGN_KEY_CHECKS = 0;
 
 CREATE DATABASE IF NOT EXISTS `badminton_mes` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
 USE `badminton_mes`;
@@ -28,9 +27,7 @@ CREATE TABLE `sys_user` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `uk_user_no` (`user_no`) COMMENT '工号唯一',
   KEY `idx_workshop_id` (`workshop_id`) COMMENT '按车间查人员',
-  KEY `idx_line_id` (`line_id`) COMMENT '按产线查班组/操作工',
-  CONSTRAINT `fk_sys_user_workshop_id` FOREIGN KEY (`workshop_id`) REFERENCES `base_workshop` (`id`),
-  CONSTRAINT `fk_sys_user_line_id` FOREIGN KEY (`line_id`) REFERENCES `base_production_line` (`id`)
+  KEY `idx_line_id` (`line_id`) COMMENT '按产线查班组/操作工'
 ) ENGINE = InnoDB AUTO_INCREMENT = 1 DEFAULT CHARSET = utf8mb4 COMMENT = '系统用户表';
 
 DROP TABLE IF EXISTS `sys_role`;
@@ -57,9 +54,7 @@ CREATE TABLE `sys_user_role` (
   `is_deleted` tinyint unsigned NOT NULL DEFAULT 0 COMMENT '逻辑删除',
   PRIMARY KEY (`id`),
   UNIQUE KEY `uk_user_role` (`user_id`, `role_id`) COMMENT '防重复授权(INDEX-001)',
-  KEY `idx_role_id` (`role_id`) COMMENT '按角色反查用户(安灯按角色匹配处理人)',
-  CONSTRAINT `fk_sys_user_role_user_id` FOREIGN KEY (`user_id`) REFERENCES `sys_user` (`id`),
-  CONSTRAINT `fk_sys_user_role_role_id` FOREIGN KEY (`role_id`) REFERENCES `sys_role` (`id`)
+  KEY `idx_role_id` (`role_id`) COMMENT '按角色反查用户(安灯按角色匹配处理人)'
 ) ENGINE = InnoDB AUTO_INCREMENT = 1 DEFAULT CHARSET = utf8mb4 COMMENT = '用户角色关系表';
 
 
@@ -76,8 +71,7 @@ CREATE TABLE `base_workshop` (
   `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
   `is_deleted` tinyint unsigned NOT NULL DEFAULT 0 COMMENT '逻辑删除',
   PRIMARY KEY (`id`),
-  UNIQUE KEY `uk_workshop_code` (`workshop_code`) COMMENT '车间编码唯一',
-  CONSTRAINT `fk_base_workshop_manager_id` FOREIGN KEY (`manager_id`) REFERENCES `sys_user` (`id`)
+  UNIQUE KEY `uk_workshop_code` (`workshop_code`) COMMENT '车间编码唯一'
 ) ENGINE = InnoDB AUTO_INCREMENT = 1 DEFAULT CHARSET = utf8mb4 COMMENT = '车间表';
 
 DROP TABLE IF EXISTS `base_production_line`;
@@ -93,8 +87,7 @@ CREATE TABLE `base_production_line` (
   `is_deleted` tinyint unsigned NOT NULL DEFAULT 0 COMMENT '逻辑删除',
   PRIMARY KEY (`id`),
   UNIQUE KEY `uk_line_code` (`line_code`) COMMENT '产线编码唯一',
-  KEY `idx_workshop_id` (`workshop_id`) COMMENT '车间下产线列表',
-  CONSTRAINT `fk_base_production_line_workshop_id` FOREIGN KEY (`workshop_id`) REFERENCES `base_workshop` (`id`)
+  KEY `idx_workshop_id` (`workshop_id`) COMMENT '车间下产线列表'
 ) ENGINE = InnoDB AUTO_INCREMENT = 1 DEFAULT CHARSET = utf8mb4 COMMENT = '产线表';
 
 DROP TABLE IF EXISTS `base_workstation`;
@@ -110,8 +103,7 @@ CREATE TABLE `base_workstation` (
   `is_deleted` tinyint unsigned NOT NULL DEFAULT 0 COMMENT '逻辑删除',
   PRIMARY KEY (`id`),
   UNIQUE KEY `uk_station_code` (`station_code`) COMMENT '工位编码唯一',
-  KEY `idx_line_id` (`line_id`) COMMENT '产线下工位列表',
-  CONSTRAINT `fk_base_workstation_line_id` FOREIGN KEY (`line_id`) REFERENCES `base_production_line` (`id`)
+  KEY `idx_line_id` (`line_id`) COMMENT '产线下工位列表'
 ) ENGINE = InnoDB AUTO_INCREMENT = 1 DEFAULT CHARSET = utf8mb4 COMMENT = '工位表';
 
 DROP TABLE IF EXISTS `base_shift`;
@@ -140,8 +132,7 @@ CREATE TABLE `base_factory_calendar` (
   `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
   `is_deleted` tinyint unsigned NOT NULL DEFAULT 0 COMMENT '逻辑删除',
   PRIMARY KEY (`id`),
-  UNIQUE KEY `uk_workshop_date` (`workshop_id`, `calendar_date`) COMMENT '同车间同日期仅一条',
-  CONSTRAINT `fk_base_factory_calendar_workshop_id` FOREIGN KEY (`workshop_id`) REFERENCES `base_workshop` (`id`)
+  UNIQUE KEY `uk_workshop_date` (`workshop_id`, `calendar_date`) COMMENT '同车间同日期仅一条'
 ) ENGINE = InnoDB AUTO_INCREMENT = 1 DEFAULT CHARSET = utf8mb4 COMMENT = '工厂日历表';
 
 DROP TABLE IF EXISTS `base_unit`;
@@ -188,8 +179,7 @@ CREATE TABLE `base_product` (
   `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
   `is_deleted` tinyint unsigned NOT NULL DEFAULT 0 COMMENT '逻辑删除',
   PRIMARY KEY (`id`),
-  UNIQUE KEY `uk_product_code` (`product_code`) COMMENT '产品编码唯一',
-  CONSTRAINT `fk_base_product_unit_id` FOREIGN KEY (`unit_id`) REFERENCES `base_unit` (`id`)
+  UNIQUE KEY `uk_product_code` (`product_code`) COMMENT '产品编码唯一'
 ) ENGINE = InnoDB AUTO_INCREMENT = 1 DEFAULT CHARSET = utf8mb4 COMMENT = '产品表';
 
 DROP TABLE IF EXISTS `base_material`;
@@ -207,8 +197,7 @@ CREATE TABLE `base_material` (
   `is_deleted` tinyint unsigned NOT NULL DEFAULT 0 COMMENT '逻辑删除',
   PRIMARY KEY (`id`),
   UNIQUE KEY `uk_material_code` (`material_code`) COMMENT '物料编码唯一',
-  KEY `idx_material_type` (`material_type`) COMMENT '按类型筛选关键物料',
-  CONSTRAINT `fk_base_material_unit_id` FOREIGN KEY (`unit_id`) REFERENCES `base_unit` (`id`)
+  KEY `idx_material_type` (`material_type`) COMMENT '按类型筛选关键物料'
 ) ENGINE = InnoDB AUTO_INCREMENT = 1 DEFAULT CHARSET = utf8mb4 COMMENT = '物料表';
 
 DROP TABLE IF EXISTS `base_bom`;
@@ -224,9 +213,7 @@ CREATE TABLE `base_bom` (
   `is_deleted` tinyint unsigned NOT NULL DEFAULT 0 COMMENT '逻辑删除',
   PRIMARY KEY (`id`),
   UNIQUE KEY `uk_product_version` (`product_id`, `version`) COMMENT '同产品同版本唯一',
-  UNIQUE KEY `uk_bom_code` (`bom_code`) COMMENT 'BOM编码唯一',
-  CONSTRAINT `fk_base_bom_product_id` FOREIGN KEY (`product_id`) REFERENCES `base_product` (`id`),
-  CONSTRAINT `fk_base_bom_create_by` FOREIGN KEY (`create_by`) REFERENCES `sys_user` (`id`)
+  UNIQUE KEY `uk_bom_code` (`bom_code`) COMMENT 'BOM编码唯一'
 ) ENGINE = InnoDB AUTO_INCREMENT = 1 DEFAULT CHARSET = utf8mb4 COMMENT = 'BOM主表';
 
 DROP TABLE IF EXISTS `base_bom_detail`;
@@ -241,9 +228,7 @@ CREATE TABLE `base_bom_detail` (
   `is_deleted` tinyint unsigned NOT NULL DEFAULT 0 COMMENT '逻辑删除',
   PRIMARY KEY (`id`),
   UNIQUE KEY `uk_bom_material` (`bom_id`, `material_id`) COMMENT '同BOM物料不重复',
-  KEY `idx_material_id` (`material_id`) COMMENT '按物料反查BOM',
-  CONSTRAINT `fk_base_bom_detail_bom_id` FOREIGN KEY (`bom_id`) REFERENCES `base_bom` (`id`),
-  CONSTRAINT `fk_base_bom_detail_material_id` FOREIGN KEY (`material_id`) REFERENCES `base_material` (`id`)
+  KEY `idx_material_id` (`material_id`) COMMENT '按物料反查BOM'
 ) ENGINE = InnoDB AUTO_INCREMENT = 1 DEFAULT CHARSET = utf8mb4 COMMENT = 'BOM明细表';
 
 
@@ -285,14 +270,7 @@ CREATE TABLE `prod_work_order` (
   UNIQUE KEY `uk_source_order` (`source_type`, `source_order_no`(32)) COMMENT '外部单号防重复生成(ERP/API)',
   KEY `idx_product_id` (`product_id`) COMMENT '按产品查工单',
   KEY `idx_workshop_status` (`workshop_id`, `order_status`, `plan_end_time`) COMMENT '车间+状态+交期(等值在前排序在后INDEX-005)',
-  KEY `idx_batch_no` (`batch_no`(20)) COMMENT '批次追溯反查工单',
-  CONSTRAINT `fk_prod_work_order_product_id` FOREIGN KEY (`product_id`) REFERENCES `base_product` (`id`),
-  CONSTRAINT `fk_prod_work_order_unit_id` FOREIGN KEY (`unit_id`) REFERENCES `base_unit` (`id`),
-  CONSTRAINT `fk_prod_work_order_bom_id` FOREIGN KEY (`bom_id`) REFERENCES `base_bom` (`id`),
-  CONSTRAINT `fk_prod_work_order_routing_id` FOREIGN KEY (`routing_id`) REFERENCES `craft_routing` (`id`),
-  CONSTRAINT `fk_prod_work_order_customer_id` FOREIGN KEY (`customer_id`) REFERENCES `base_customer` (`id`),
-  CONSTRAINT `fk_prod_work_order_workshop_id` FOREIGN KEY (`workshop_id`) REFERENCES `base_workshop` (`id`),
-  CONSTRAINT `fk_prod_work_order_create_by` FOREIGN KEY (`create_by`) REFERENCES `sys_user` (`id`)
+  KEY `idx_batch_no` (`batch_no`(20)) COMMENT '批次追溯反查工单'
 ) ENGINE = InnoDB AUTO_INCREMENT = 1 DEFAULT CHARSET = utf8mb4 COMMENT = '生产工单主表';
 
 DROP TABLE IF EXISTS `prod_work_order_material`;
@@ -307,9 +285,7 @@ CREATE TABLE `prod_work_order_material` (
   `is_deleted` tinyint unsigned NOT NULL DEFAULT 0 COMMENT '逻辑删除',
   PRIMARY KEY (`id`),
   UNIQUE KEY `uk_order_material` (`work_order_id`, `material_id`) COMMENT '同工单物料不重复',
-  KEY `idx_material_id` (`material_id`) COMMENT '按物料查需求(齐套/追溯)',
-  CONSTRAINT `fk_prod_work_order_material_work_order_id` FOREIGN KEY (`work_order_id`) REFERENCES `prod_work_order` (`id`),
-  CONSTRAINT `fk_prod_work_order_material_material_id` FOREIGN KEY (`material_id`) REFERENCES `base_material` (`id`)
+  KEY `idx_material_id` (`material_id`) COMMENT '按物料查需求(齐套/追溯)'
 ) ENGINE = InnoDB AUTO_INCREMENT = 1 DEFAULT CHARSET = utf8mb4 COMMENT = '工单物料需求表';
 
 DROP TABLE IF EXISTS `material_stock`;
@@ -325,8 +301,7 @@ CREATE TABLE `material_stock` (
   `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
   `is_deleted` tinyint unsigned NOT NULL DEFAULT 0 COMMENT '逻辑删除',
   PRIMARY KEY (`id`),
-  UNIQUE KEY `uk_material_id` (`material_id`) COMMENT '一物料一条库存快照',
-  CONSTRAINT `fk_material_stock_material_id` FOREIGN KEY (`material_id`) REFERENCES `base_material` (`id`)
+  UNIQUE KEY `uk_material_id` (`material_id`) COMMENT '一物料一条库存快照'
 ) ENGINE = InnoDB AUTO_INCREMENT = 1 DEFAULT CHARSET = utf8mb4 COMMENT = '物料库存可用量表';
 
 DROP TABLE IF EXISTS `kit_analysis`;
@@ -345,9 +320,7 @@ CREATE TABLE `kit_analysis` (
   `is_deleted` tinyint unsigned NOT NULL DEFAULT 0 COMMENT '逻辑删除',
   PRIMARY KEY (`id`),
   KEY `idx_order_status` (`work_order_id`, `kit_status`) COMMENT '按工单查齐套结果',
-  KEY `idx_material_id` (`material_id`) COMMENT '欠料看板按物料汇总',
-  CONSTRAINT `fk_kit_analysis_work_order_id` FOREIGN KEY (`work_order_id`) REFERENCES `prod_work_order` (`id`),
-  CONSTRAINT `fk_kit_analysis_material_id` FOREIGN KEY (`material_id`) REFERENCES `base_material` (`id`)
+  KEY `idx_material_id` (`material_id`) COMMENT '欠料看板按物料汇总'
 ) ENGINE = InnoDB AUTO_INCREMENT = 1 DEFAULT CHARSET = utf8mb4 COMMENT = '齐套分析结果表';
 
 DROP TABLE IF EXISTS `dispatch_order`;
@@ -373,12 +346,7 @@ CREATE TABLE `dispatch_order` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `uk_dispatch_no` (`dispatch_no`) COMMENT '派工单号唯一',
   KEY `idx_work_order_id` (`work_order_id`) COMMENT '按工单查派工',
-  KEY `idx_line_date_shift` (`line_id`, `plan_date`, `shift_id`) COMMENT '产线排程视图(同线同时段防超产能校验)',
-  CONSTRAINT `fk_dispatch_order_work_order_id` FOREIGN KEY (`work_order_id`) REFERENCES `prod_work_order` (`id`),
-  CONSTRAINT `fk_dispatch_order_line_id` FOREIGN KEY (`line_id`) REFERENCES `base_production_line` (`id`),
-  CONSTRAINT `fk_dispatch_order_shift_id` FOREIGN KEY (`shift_id`) REFERENCES `base_shift` (`id`),
-  CONSTRAINT `fk_dispatch_order_audit_by` FOREIGN KEY (`audit_by`) REFERENCES `sys_user` (`id`),
-  CONSTRAINT `fk_dispatch_order_create_by` FOREIGN KEY (`create_by`) REFERENCES `sys_user` (`id`)
+  KEY `idx_line_date_shift` (`line_id`, `plan_date`, `shift_id`) COMMENT '产线排程视图(同线同时段防超产能校验)'
 ) ENGINE = InnoDB AUTO_INCREMENT = 1 DEFAULT CHARSET = utf8mb4 COMMENT = '派工单主表(排产结果)';
 
 
@@ -412,8 +380,7 @@ CREATE TABLE `barcode_rule` (
   `is_deleted` tinyint unsigned NOT NULL DEFAULT 0 COMMENT '逻辑删除',
   PRIMARY KEY (`id`),
   UNIQUE KEY `uk_rule_code` (`rule_code`) COMMENT '规则编码唯一',
-  KEY `idx_barcode_type_id` (`barcode_type_id`) COMMENT '按类型查规则(停用校验)',
-  CONSTRAINT `fk_barcode_rule_barcode_type_id` FOREIGN KEY (`barcode_type_id`) REFERENCES `barcode_type` (`id`)
+  KEY `idx_barcode_type_id` (`barcode_type_id`) COMMENT '按类型查规则(停用校验)'
 ) ENGINE = InnoDB AUTO_INCREMENT = 1 DEFAULT CHARSET = utf8mb4 COMMENT = '条码规则表';
 
 DROP TABLE IF EXISTS `barcode_rule_item`;
@@ -429,8 +396,7 @@ CREATE TABLE `barcode_rule_item` (
   `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
   `is_deleted` tinyint unsigned NOT NULL DEFAULT 0 COMMENT '逻辑删除',
   PRIMARY KEY (`id`),
-  UNIQUE KEY `uk_rule_seq` (`rule_id`, `seq`) COMMENT '同规则组成顺序唯一',
-  CONSTRAINT `fk_barcode_rule_item_rule_id` FOREIGN KEY (`rule_id`) REFERENCES `barcode_rule` (`id`)
+  UNIQUE KEY `uk_rule_seq` (`rule_id`, `seq`) COMMENT '同规则组成顺序唯一'
 ) ENGINE = InnoDB AUTO_INCREMENT = 1 DEFAULT CHARSET = utf8mb4 COMMENT = '条码规则组成明细表';
 
 DROP TABLE IF EXISTS `barcode_serial`;
@@ -443,8 +409,7 @@ CREATE TABLE `barcode_serial` (
   `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
   `is_deleted` tinyint unsigned NOT NULL DEFAULT 0 COMMENT '逻辑删除',
   PRIMARY KEY (`id`),
-  UNIQUE KEY `uk_rule_scope` (`rule_id`, `serial_scope`(32)) COMMENT '流水维度唯一(并发取号加行锁依据)',
-  CONSTRAINT `fk_barcode_serial_rule_id` FOREIGN KEY (`rule_id`) REFERENCES `barcode_rule` (`id`)
+  UNIQUE KEY `uk_rule_scope` (`rule_id`, `serial_scope`(32)) COMMENT '流水维度唯一(并发取号加行锁依据)'
 ) ENGINE = InnoDB AUTO_INCREMENT = 1 DEFAULT CHARSET = utf8mb4 COMMENT = '条码流水号记录表';
 
 DROP TABLE IF EXISTS `barcode_template`;
@@ -477,8 +442,7 @@ CREATE TABLE `barcode_template_field` (
   `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
   `is_deleted` tinyint unsigned NOT NULL DEFAULT 0 COMMENT '逻辑删除',
   PRIMARY KEY (`id`),
-  KEY `idx_template_id` (`template_id`) COMMENT '按模板查字段',
-  CONSTRAINT `fk_barcode_template_field_template_id` FOREIGN KEY (`template_id`) REFERENCES `barcode_template` (`id`)
+  KEY `idx_template_id` (`template_id`) COMMENT '按模板查字段'
 ) ENGINE = InnoDB AUTO_INCREMENT = 1 DEFAULT CHARSET = utf8mb4 COMMENT = '模板字段表';
 
 DROP TABLE IF EXISTS `barcode_apply_rule`;
@@ -502,12 +466,7 @@ CREATE TABLE `barcode_apply_rule` (
   UNIQUE KEY `uk_product_type_default` (`object_type`, `product_id`, `material_id`, `barcode_type_id`, `is_default`) COMMENT '同对象同类型仅一条默认规则',
   KEY `idx_barcode_type_id` (`barcode_type_id`) COMMENT '类型停用联查',
   KEY `idx_rule_id` (`rule_id`) COMMENT '规则停用联查',
-  KEY `idx_template_id` (`template_id`) COMMENT '模板停用联查',
-  CONSTRAINT `fk_barcode_apply_rule_product_id` FOREIGN KEY (`product_id`) REFERENCES `base_product` (`id`),
-  CONSTRAINT `fk_barcode_apply_rule_material_id` FOREIGN KEY (`material_id`) REFERENCES `base_material` (`id`),
-  CONSTRAINT `fk_barcode_apply_rule_barcode_type_id` FOREIGN KEY (`barcode_type_id`) REFERENCES `barcode_type` (`id`),
-  CONSTRAINT `fk_barcode_apply_rule_rule_id` FOREIGN KEY (`rule_id`) REFERENCES `barcode_rule` (`id`),
-  CONSTRAINT `fk_barcode_apply_rule_template_id` FOREIGN KEY (`template_id`) REFERENCES `barcode_template` (`id`)
+  KEY `idx_template_id` (`template_id`) COMMENT '模板停用联查'
 ) ENGINE = InnoDB AUTO_INCREMENT = 1 DEFAULT CHARSET = utf8mb4 COMMENT = '条码应用规则表';
 
 DROP TABLE IF EXISTS `barcode`;
@@ -532,14 +491,7 @@ CREATE TABLE `barcode` (
   UNIQUE KEY `uk_barcode_value` (`barcode_value`) COMMENT '条码值全局唯一(扫码入口:const级查询INDEX-008)',
   KEY `idx_batch_no` (`batch_no`(20)) COMMENT '按批次查条码',
   KEY `idx_task_id` (`task_id`) COMMENT '按任务查已生成条码',
-  KEY `idx_type_status` (`barcode_type_id`, `barcode_status`) COMMENT '作废/未使用条码管理',
-  CONSTRAINT `fk_barcode_barcode_type_id` FOREIGN KEY (`barcode_type_id`) REFERENCES `barcode_type` (`id`),
-  CONSTRAINT `fk_barcode_apply_rule_id` FOREIGN KEY (`apply_rule_id`) REFERENCES `barcode_apply_rule` (`id`),
-  CONSTRAINT `fk_barcode_product_id` FOREIGN KEY (`product_id`) REFERENCES `base_product` (`id`),
-  CONSTRAINT `fk_barcode_material_id` FOREIGN KEY (`material_id`) REFERENCES `base_material` (`id`),
-  CONSTRAINT `fk_barcode_work_order_id` FOREIGN KEY (`work_order_id`) REFERENCES `prod_work_order` (`id`),
-  CONSTRAINT `fk_barcode_task_id` FOREIGN KEY (`task_id`) REFERENCES `prod_task` (`id`),
-  CONSTRAINT `fk_barcode_create_by` FOREIGN KEY (`create_by`) REFERENCES `sys_user` (`id`)
+  KEY `idx_type_status` (`barcode_type_id`, `barcode_status`) COMMENT '作废/未使用条码管理'
 ) ENGINE = InnoDB AUTO_INCREMENT = 1 DEFAULT CHARSET = utf8mb4 COMMENT = '条码主表';
 
 DROP TABLE IF EXISTS `barcode_print_record`;
@@ -555,10 +507,7 @@ CREATE TABLE `barcode_print_record` (
   `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
   `is_deleted` tinyint unsigned NOT NULL DEFAULT 0 COMMENT '逻辑删除',
   PRIMARY KEY (`id`),
-  KEY `idx_barcode_id` (`barcode_id`) COMMENT '按条码查打印历史',
-  CONSTRAINT `fk_barcode_print_record_barcode_id` FOREIGN KEY (`barcode_id`) REFERENCES `barcode` (`id`),
-  CONSTRAINT `fk_barcode_print_record_template_id` FOREIGN KEY (`template_id`) REFERENCES `barcode_template` (`id`),
-  CONSTRAINT `fk_barcode_print_record_print_by` FOREIGN KEY (`print_by`) REFERENCES `sys_user` (`id`)
+  KEY `idx_barcode_id` (`barcode_id`) COMMENT '按条码查打印历史'
 ) ENGINE = InnoDB AUTO_INCREMENT = 1 DEFAULT CHARSET = utf8mb4 COMMENT = '条码打印记录表';
 
 
@@ -579,9 +528,7 @@ CREATE TABLE `prod_param` (
   `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
   `is_deleted` tinyint unsigned NOT NULL DEFAULT 0 COMMENT '逻辑删除',
   PRIMARY KEY (`id`),
-  UNIQUE KEY `uk_code_scope` (`param_code`, `workshop_id`, `line_id`) COMMENT '同参数同范围唯一',
-  CONSTRAINT `fk_prod_param_workshop_id` FOREIGN KEY (`workshop_id`) REFERENCES `base_workshop` (`id`),
-  CONSTRAINT `fk_prod_param_line_id` FOREIGN KEY (`line_id`) REFERENCES `base_production_line` (`id`)
+  UNIQUE KEY `uk_code_scope` (`param_code`, `workshop_id`, `line_id`) COMMENT '同参数同范围唯一'
 ) ENGINE = InnoDB AUTO_INCREMENT = 1 DEFAULT CHARSET = utf8mb4 COMMENT = '生产参数配置表';
 
 DROP TABLE IF EXISTS `prod_task`;
@@ -623,15 +570,7 @@ CREATE TABLE `prod_task` (
   KEY `idx_work_order_id` (`work_order_id`) COMMENT '按工单查任务(汇总进度)',
   KEY `idx_line_date_status` (`line_id`, `plan_date`, `task_status`) COMMENT '平板端按产线+日期筛任务(高频)',
   KEY `idx_batch_no` (`batch_no`(20)) COMMENT '批次追溯查任务',
-  KEY `idx_status` (`task_status`, `plan_date`) COMMENT '看板/实时信息查在制任务',
-  CONSTRAINT `fk_prod_task_dispatch_order_id` FOREIGN KEY (`dispatch_order_id`) REFERENCES `dispatch_order` (`id`),
-  CONSTRAINT `fk_prod_task_work_order_id` FOREIGN KEY (`work_order_id`) REFERENCES `prod_work_order` (`id`),
-  CONSTRAINT `fk_prod_task_product_id` FOREIGN KEY (`product_id`) REFERENCES `base_product` (`id`),
-  CONSTRAINT `fk_prod_task_routing_id` FOREIGN KEY (`routing_id`) REFERENCES `craft_routing` (`id`),
-  CONSTRAINT `fk_prod_task_line_id` FOREIGN KEY (`line_id`) REFERENCES `base_production_line` (`id`),
-  CONSTRAINT `fk_prod_task_shift_id` FOREIGN KEY (`shift_id`) REFERENCES `base_shift` (`id`),
-  CONSTRAINT `fk_prod_task_audit_by` FOREIGN KEY (`audit_by`) REFERENCES `sys_user` (`id`),
-  CONSTRAINT `fk_prod_task_create_by` FOREIGN KEY (`create_by`) REFERENCES `sys_user` (`id`)
+  KEY `idx_status` (`task_status`, `plan_date`) COMMENT '看板/实时信息查在制任务'
 ) ENGINE = InnoDB AUTO_INCREMENT = 1 DEFAULT CHARSET = utf8mb4 COMMENT = '生产任务单主表';
 
 DROP TABLE IF EXISTS `prod_task_operate_log`;
@@ -647,9 +586,7 @@ CREATE TABLE `prod_task_operate_log` (
   `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
   `is_deleted` tinyint unsigned NOT NULL DEFAULT 0 COMMENT '逻辑删除',
   PRIMARY KEY (`id`),
-  KEY `idx_task_id` (`task_id`, `operate_time`) COMMENT '按任务查操作履历',
-  CONSTRAINT `fk_prod_task_operate_log_task_id` FOREIGN KEY (`task_id`) REFERENCES `prod_task` (`id`),
-  CONSTRAINT `fk_prod_task_operate_log_operator_id` FOREIGN KEY (`operator_id`) REFERENCES `sys_user` (`id`)
+  KEY `idx_task_id` (`task_id`, `operate_time`) COMMENT '按任务查操作履历'
 ) ENGINE = InnoDB AUTO_INCREMENT = 1 DEFAULT CHARSET = utf8mb4 COMMENT = '任务操作记录表(平板/后台)';
 
 DROP TABLE IF EXISTS `prod_process_dispatch`;
@@ -665,10 +602,7 @@ CREATE TABLE `prod_process_dispatch` (
   `is_deleted` tinyint unsigned NOT NULL DEFAULT 0 COMMENT '逻辑删除',
   PRIMARY KEY (`id`),
   UNIQUE KEY `uk_dispatch_no` (`dispatch_no`) COMMENT '工序派工单号唯一',
-  KEY `idx_task_id` (`task_id`) COMMENT '按任务查工序派工',
-  CONSTRAINT `fk_prod_process_dispatch_task_id` FOREIGN KEY (`task_id`) REFERENCES `prod_task` (`id`),
-  CONSTRAINT `fk_prod_process_dispatch_routing_id` FOREIGN KEY (`routing_id`) REFERENCES `craft_routing` (`id`),
-  CONSTRAINT `fk_prod_process_dispatch_create_by` FOREIGN KEY (`create_by`) REFERENCES `sys_user` (`id`)
+  KEY `idx_task_id` (`task_id`) COMMENT '按任务查工序派工'
 ) ENGINE = InnoDB AUTO_INCREMENT = 1 DEFAULT CHARSET = utf8mb4 COMMENT = '生产派工单主表(工序派工)';
 
 DROP TABLE IF EXISTS `prod_process_dispatch_detail`;
@@ -692,12 +626,7 @@ CREATE TABLE `prod_process_dispatch_detail` (
   KEY `idx_station_status` (`station_id`, `detail_status`) COMMENT '工位端查可作业工序(高频)',
   KEY `idx_user_status` (`user_id`, `detail_status`) COMMENT '操作工查本人工序任务',
   KEY `idx_equipment_id` (`equipment_id`) COMMENT '按设备查派工',
-  KEY `idx_process_id` (`process_id`) COMMENT '按工序统计',
-  CONSTRAINT `fk_prod_process_dispatch_detail_dispatch_id` FOREIGN KEY (`dispatch_id`) REFERENCES `prod_process_dispatch` (`id`),
-  CONSTRAINT `fk_prod_process_dispatch_detail_process_id` FOREIGN KEY (`process_id`) REFERENCES `craft_process` (`id`),
-  CONSTRAINT `fk_prod_process_dispatch_detail_station_id` FOREIGN KEY (`station_id`) REFERENCES `base_workstation` (`id`),
-  CONSTRAINT `fk_prod_process_dispatch_detail_user_id` FOREIGN KEY (`user_id`) REFERENCES `sys_user` (`id`),
-  CONSTRAINT `fk_prod_process_dispatch_detail_equipment_id` FOREIGN KEY (`equipment_id`) REFERENCES `eqp_equipment` (`id`)
+  KEY `idx_process_id` (`process_id`) COMMENT '按工序统计'
 ) ENGINE = InnoDB AUTO_INCREMENT = 1 DEFAULT CHARSET = utf8mb4 COMMENT = '工序派工明细表';
 
 DROP TABLE IF EXISTS `prod_batch_status`;
@@ -715,10 +644,7 @@ CREATE TABLE `prod_batch_status` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `uk_batch_no` (`batch_no`) COMMENT '批次号唯一(追溯主键)',
   KEY `idx_task_id` (`task_id`) COMMENT '按任务查批次',
-  KEY `idx_status_abnormal` (`batch_status`, `is_abnormal`) COMMENT '看板查异常/待检批次',
-  CONSTRAINT `fk_prod_batch_status_task_id` FOREIGN KEY (`task_id`) REFERENCES `prod_task` (`id`),
-  CONSTRAINT `fk_prod_batch_status_product_id` FOREIGN KEY (`product_id`) REFERENCES `base_product` (`id`),
-  CONSTRAINT `fk_prod_batch_status_current_process_id` FOREIGN KEY (`current_process_id`) REFERENCES `craft_process` (`id`)
+  KEY `idx_status_abnormal` (`batch_status`, `is_abnormal`) COMMENT '看板查异常/待检批次'
 ) ENGINE = InnoDB AUTO_INCREMENT = 1 DEFAULT CHARSET = utf8mb4 COMMENT = '产品生产状态表';
 
 DROP TABLE IF EXISTS `prod_report`;
@@ -751,15 +677,7 @@ CREATE TABLE `prod_report` (
   KEY `idx_batch_no` (`batch_no`(20)) COMMENT '批次追溯查报工',
   KEY `idx_user_time` (`user_id`, `report_time`) COMMENT '计件按员工+日期汇总',
   KEY `idx_equipment_time` (`equipment_id`, `report_time`) COMMENT '设备产量统计(OEE)',
-  KEY `idx_report_time` (`report_time`) COMMENT '产量报表按时间范围统计',
-  CONSTRAINT `fk_prod_report_task_id` FOREIGN KEY (`task_id`) REFERENCES `prod_task` (`id`),
-  CONSTRAINT `fk_prod_report_dispatch_detail_id` FOREIGN KEY (`dispatch_detail_id`) REFERENCES `prod_process_dispatch_detail` (`id`),
-  CONSTRAINT `fk_prod_report_process_id` FOREIGN KEY (`process_id`) REFERENCES `craft_process` (`id`),
-  CONSTRAINT `fk_prod_report_barcode_id` FOREIGN KEY (`barcode_id`) REFERENCES `barcode` (`id`),
-  CONSTRAINT `fk_prod_report_user_id` FOREIGN KEY (`user_id`) REFERENCES `sys_user` (`id`),
-  CONSTRAINT `fk_prod_report_equipment_id` FOREIGN KEY (`equipment_id`) REFERENCES `eqp_equipment` (`id`),
-  CONSTRAINT `fk_prod_report_station_id` FOREIGN KEY (`station_id`) REFERENCES `base_workstation` (`id`),
-  CONSTRAINT `fk_prod_report_origin_report_id` FOREIGN KEY (`origin_report_id`) REFERENCES `prod_report` (`id`)
+  KEY `idx_report_time` (`report_time`) COMMENT '产量报表按时间范围统计'
 ) ENGINE = InnoDB AUTO_INCREMENT = 1 DEFAULT CHARSET = utf8mb4 COMMENT = '生产报工主表';
 
 DROP TABLE IF EXISTS `prod_report_defect`;
@@ -775,9 +693,7 @@ CREATE TABLE `prod_report_defect` (
   `is_deleted` tinyint unsigned NOT NULL DEFAULT 0 COMMENT '逻辑删除',
   PRIMARY KEY (`id`),
   KEY `idx_report_id` (`report_id`) COMMENT '按报工查不良明细',
-  KEY `idx_defect_reason_id` (`defect_reason_id`) COMMENT '不良原因排名统计',
-  CONSTRAINT `fk_prod_report_defect_report_id` FOREIGN KEY (`report_id`) REFERENCES `prod_report` (`id`),
-  CONSTRAINT `fk_prod_report_defect_defect_reason_id` FOREIGN KEY (`defect_reason_id`) REFERENCES `craft_process_defect` (`id`)
+  KEY `idx_defect_reason_id` (`defect_reason_id`) COMMENT '不良原因排名统计'
 ) ENGINE = InnoDB AUTO_INCREMENT = 1 DEFAULT CHARSET = utf8mb4 COMMENT = '不良报工明细表';
 
 DROP TABLE IF EXISTS `prod_report_packing`;
@@ -793,9 +709,7 @@ CREATE TABLE `prod_report_packing` (
   PRIMARY KEY (`id`),
   KEY `idx_report_id` (`report_id`) COMMENT '按报工查装箱',
   KEY `idx_box_barcode_id` (`box_barcode_id`) COMMENT '按箱码查箱内批次(物流追溯)',
-  KEY `idx_product_batch` (`product_batch_no`(20)) COMMENT '按产品批次查所在箱',
-  CONSTRAINT `fk_prod_report_packing_report_id` FOREIGN KEY (`report_id`) REFERENCES `prod_report` (`id`),
-  CONSTRAINT `fk_prod_report_packing_box_barcode_id` FOREIGN KEY (`box_barcode_id`) REFERENCES `barcode` (`id`)
+  KEY `idx_product_batch` (`product_batch_no`(20)) COMMENT '按产品批次查所在箱'
 ) ENGINE = InnoDB AUTO_INCREMENT = 1 DEFAULT CHARSET = utf8mb4 COMMENT = '装箱报工明细表';
 
 DROP TABLE IF EXISTS `prod_report_material`;
@@ -812,9 +726,7 @@ CREATE TABLE `prod_report_material` (
   PRIMARY KEY (`id`),
   KEY `idx_report_id` (`report_id`) COMMENT '按报工查物料',
   KEY `idx_material_batch` (`material_id`, `material_batch_no`(20)) COMMENT '物料批次反查受影响产品(关键物料追溯核心)',
-  KEY `idx_product_batch` (`product_batch_no`(20)) COMMENT '产品批次正向查物料批次',
-  CONSTRAINT `fk_prod_report_material_report_id` FOREIGN KEY (`report_id`) REFERENCES `prod_report` (`id`),
-  CONSTRAINT `fk_prod_report_material_material_id` FOREIGN KEY (`material_id`) REFERENCES `base_material` (`id`)
+  KEY `idx_product_batch` (`product_batch_no`(20)) COMMENT '产品批次正向查物料批次'
 ) ENGINE = InnoDB AUTO_INCREMENT = 1 DEFAULT CHARSET = utf8mb4 COMMENT = '关键物料报工表';
 
 DROP TABLE IF EXISTS `prod_finish_order`;
@@ -843,12 +755,7 @@ CREATE TABLE `prod_finish_order` (
   KEY `idx_task_id` (`task_id`) COMMENT '按任务查完工单',
   KEY `idx_work_order_id` (`work_order_id`) COMMENT '按工单汇总完工',
   KEY `idx_status_sync` (`finish_status`, `sync_status`) COMMENT '完工单读取接口查已审核未同步(高频轮询)',
-  KEY `idx_batch_no` (`batch_no`(20)) COMMENT '批次追溯',
-  CONSTRAINT `fk_prod_finish_order_task_id` FOREIGN KEY (`task_id`) REFERENCES `prod_task` (`id`),
-  CONSTRAINT `fk_prod_finish_order_work_order_id` FOREIGN KEY (`work_order_id`) REFERENCES `prod_work_order` (`id`),
-  CONSTRAINT `fk_prod_finish_order_product_id` FOREIGN KEY (`product_id`) REFERENCES `base_product` (`id`),
-  CONSTRAINT `fk_prod_finish_order_audit_by` FOREIGN KEY (`audit_by`) REFERENCES `sys_user` (`id`),
-  CONSTRAINT `fk_prod_finish_order_create_by` FOREIGN KEY (`create_by`) REFERENCES `sys_user` (`id`)
+  KEY `idx_batch_no` (`batch_no`(20)) COMMENT '批次追溯'
 ) ENGINE = InnoDB AUTO_INCREMENT = 1 DEFAULT CHARSET = utf8mb4 COMMENT = '生产完工单主表';
 
 DROP TABLE IF EXISTS `rework_order`;
@@ -880,14 +787,7 @@ CREATE TABLE `rework_order` (
   UNIQUE KEY `uk_rework_no` (`rework_no`) COMMENT '返修单号唯一',
   KEY `idx_task_id` (`task_id`) COMMENT '按任务查返修',
   KEY `idx_batch_no` (`batch_no`(20)) COMMENT '批次追溯返修履历',
-  KEY `idx_status` (`rework_status`) COMMENT '待返修/待复检工作台',
-  CONSTRAINT `fk_rework_order_task_id` FOREIGN KEY (`task_id`) REFERENCES `prod_task` (`id`),
-  CONSTRAINT `fk_rework_order_product_id` FOREIGN KEY (`product_id`) REFERENCES `base_product` (`id`),
-  CONSTRAINT `fk_rework_order_defect_reason_id` FOREIGN KEY (`defect_reason_id`) REFERENCES `craft_process_defect` (`id`),
-  CONSTRAINT `fk_rework_order_rework_process_id` FOREIGN KEY (`rework_process_id`) REFERENCES `craft_process` (`id`),
-  CONSTRAINT `fk_rework_order_handler_id` FOREIGN KEY (`handler_id`) REFERENCES `sys_user` (`id`),
-  CONSTRAINT `fk_rework_order_recheck_by` FOREIGN KEY (`recheck_by`) REFERENCES `sys_user` (`id`),
-  CONSTRAINT `fk_rework_order_create_by` FOREIGN KEY (`create_by`) REFERENCES `sys_user` (`id`)
+  KEY `idx_status` (`rework_status`) COMMENT '待返修/待复检工作台'
 ) ENGINE = InnoDB AUTO_INCREMENT = 1 DEFAULT CHARSET = utf8mb4 COMMENT = '返修工单表';
 
 
@@ -910,8 +810,7 @@ CREATE TABLE `craft_process` (
   `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
   `is_deleted` tinyint unsigned NOT NULL DEFAULT 0 COMMENT '逻辑删除',
   PRIMARY KEY (`id`),
-  UNIQUE KEY `uk_process_code` (`process_code`) COMMENT '工序编码唯一',
-  CONSTRAINT `fk_craft_process_equipment_category_id` FOREIGN KEY (`equipment_category_id`) REFERENCES `eqp_category` (`id`)
+  UNIQUE KEY `uk_process_code` (`process_code`) COMMENT '工序编码唯一'
 ) ENGINE = InnoDB AUTO_INCREMENT = 1 DEFAULT CHARSET = utf8mb4 COMMENT = '工序主表';
 
 DROP TABLE IF EXISTS `craft_process_defect`;
@@ -925,8 +824,7 @@ CREATE TABLE `craft_process_defect` (
   `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
   `is_deleted` tinyint unsigned NOT NULL DEFAULT 0 COMMENT '逻辑删除',
   PRIMARY KEY (`id`),
-  UNIQUE KEY `uk_process_defect_code` (`process_id`, `defect_code`) COMMENT '工序内不良编码唯一',
-  CONSTRAINT `fk_craft_process_defect_process_id` FOREIGN KEY (`process_id`) REFERENCES `craft_process` (`id`)
+  UNIQUE KEY `uk_process_defect_code` (`process_id`, `defect_code`) COMMENT '工序内不良编码唯一'
 ) ENGINE = InnoDB AUTO_INCREMENT = 1 DEFAULT CHARSET = utf8mb4 COMMENT = '工序不良原因表';
 
 DROP TABLE IF EXISTS `craft_sop`;
@@ -942,8 +840,7 @@ CREATE TABLE `craft_sop` (
   `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
   `is_deleted` tinyint unsigned NOT NULL DEFAULT 0 COMMENT '逻辑删除',
   PRIMARY KEY (`id`),
-  UNIQUE KEY `uk_code_version` (`sop_code`, `version`) COMMENT 'SOP编码+版本唯一',
-  CONSTRAINT `fk_craft_sop_create_by` FOREIGN KEY (`create_by`) REFERENCES `sys_user` (`id`)
+  UNIQUE KEY `uk_code_version` (`sop_code`, `version`) COMMENT 'SOP编码+版本唯一'
 ) ENGINE = InnoDB AUTO_INCREMENT = 1 DEFAULT CHARSET = utf8mb4 COMMENT = 'SOP主表';
 
 DROP TABLE IF EXISTS `craft_sop_file`;
@@ -958,8 +855,7 @@ CREATE TABLE `craft_sop_file` (
   `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
   `is_deleted` tinyint unsigned NOT NULL DEFAULT 0 COMMENT '逻辑删除',
   PRIMARY KEY (`id`),
-  KEY `idx_sop_id` (`sop_id`) COMMENT '按SOP查文件',
-  CONSTRAINT `fk_craft_sop_file_sop_id` FOREIGN KEY (`sop_id`) REFERENCES `craft_sop` (`id`)
+  KEY `idx_sop_id` (`sop_id`) COMMENT '按SOP查文件'
 ) ENGINE = InnoDB AUTO_INCREMENT = 1 DEFAULT CHARSET = utf8mb4 COMMENT = 'SOP文件表';
 
 DROP TABLE IF EXISTS `craft_routing`;
@@ -977,9 +873,7 @@ CREATE TABLE `craft_routing` (
   `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
   `is_deleted` tinyint unsigned NOT NULL DEFAULT 0 COMMENT '逻辑删除',
   PRIMARY KEY (`id`),
-  UNIQUE KEY `uk_code_version` (`routing_code`, `version`) COMMENT '路线编码+版本唯一',
-  CONSTRAINT `fk_craft_routing_audit_by` FOREIGN KEY (`audit_by`) REFERENCES `sys_user` (`id`),
-  CONSTRAINT `fk_craft_routing_create_by` FOREIGN KEY (`create_by`) REFERENCES `sys_user` (`id`)
+  UNIQUE KEY `uk_code_version` (`routing_code`, `version`) COMMENT '路线编码+版本唯一'
 ) ENGINE = InnoDB AUTO_INCREMENT = 1 DEFAULT CHARSET = utf8mb4 COMMENT = '工艺路线主表';
 
 DROP TABLE IF EXISTS `craft_routing_detail`;
@@ -996,11 +890,7 @@ CREATE TABLE `craft_routing_detail` (
   `is_deleted` tinyint unsigned NOT NULL DEFAULT 0 COMMENT '逻辑删除',
   PRIMARY KEY (`id`),
   UNIQUE KEY `uk_routing_seq` (`routing_id`, `seq`) COMMENT '路线内工序顺序不重复',
-  KEY `idx_process_id` (`process_id`) COMMENT '工序被引用校验(删除拦截)',
-  CONSTRAINT `fk_craft_routing_detail_routing_id` FOREIGN KEY (`routing_id`) REFERENCES `craft_routing` (`id`),
-  CONSTRAINT `fk_craft_routing_detail_process_id` FOREIGN KEY (`process_id`) REFERENCES `craft_process` (`id`),
-  CONSTRAINT `fk_craft_routing_detail_station_id` FOREIGN KEY (`station_id`) REFERENCES `base_workstation` (`id`),
-  CONSTRAINT `fk_craft_routing_detail_sop_id` FOREIGN KEY (`sop_id`) REFERENCES `craft_sop` (`id`)
+  KEY `idx_process_id` (`process_id`) COMMENT '工序被引用校验(删除拦截)'
 ) ENGINE = InnoDB AUTO_INCREMENT = 1 DEFAULT CHARSET = utf8mb4 COMMENT = '工艺路线明细表';
 
 DROP TABLE IF EXISTS `craft_routing_product`;
@@ -1014,9 +904,7 @@ CREATE TABLE `craft_routing_product` (
   `is_deleted` tinyint unsigned NOT NULL DEFAULT 0 COMMENT '逻辑删除',
   PRIMARY KEY (`id`),
   UNIQUE KEY `uk_routing_product` (`routing_id`, `product_id`) COMMENT '绑定关系唯一',
-  KEY `idx_product_default` (`product_id`, `is_default`) COMMENT '按产品取默认路线(高频)',
-  CONSTRAINT `fk_craft_routing_product_routing_id` FOREIGN KEY (`routing_id`) REFERENCES `craft_routing` (`id`),
-  CONSTRAINT `fk_craft_routing_product_product_id` FOREIGN KEY (`product_id`) REFERENCES `base_product` (`id`)
+  KEY `idx_product_default` (`product_id`, `is_default`) COMMENT '按产品取默认路线(高频)'
 ) ENGINE = InnoDB AUTO_INCREMENT = 1 DEFAULT CHARSET = utf8mb4 COMMENT = '路线产品关系表';
 
 
@@ -1034,8 +922,7 @@ CREATE TABLE `eqp_category` (
   `is_deleted` tinyint unsigned NOT NULL DEFAULT 0 COMMENT '逻辑删除',
   PRIMARY KEY (`id`),
   UNIQUE KEY `uk_category_code` (`category_code`) COMMENT '类别编码唯一',
-  KEY `idx_parent_id` (`parent_id`) COMMENT '类别树查询',
-  CONSTRAINT `fk_eqp_category_parent_id` FOREIGN KEY (`parent_id`) REFERENCES `eqp_category` (`id`)
+  KEY `idx_parent_id` (`parent_id`) COMMENT '类别树查询'
 ) ENGINE = InnoDB AUTO_INCREMENT = 1 DEFAULT CHARSET = utf8mb4 COMMENT = '设备类别表';
 
 DROP TABLE IF EXISTS `eqp_manufacturer`;
@@ -1067,8 +954,7 @@ CREATE TABLE `eqp_fault_reason` (
   `is_deleted` tinyint unsigned NOT NULL DEFAULT 0 COMMENT '逻辑删除',
   PRIMARY KEY (`id`),
   UNIQUE KEY `uk_reason_code` (`reason_code`) COMMENT '故障编码唯一',
-  KEY `idx_category_id` (`category_id`) COMMENT '报修按设备类别选原因',
-  CONSTRAINT `fk_eqp_fault_reason_category_id` FOREIGN KEY (`category_id`) REFERENCES `eqp_category` (`id`)
+  KEY `idx_category_id` (`category_id`) COMMENT '报修按设备类别选原因'
 ) ENGINE = InnoDB AUTO_INCREMENT = 1 DEFAULT CHARSET = utf8mb4 COMMENT = '故障原因表';
 
 DROP TABLE IF EXISTS `eqp_equipment`;
@@ -1093,13 +979,7 @@ CREATE TABLE `eqp_equipment` (
   UNIQUE KEY `uk_equipment_code` (`equipment_code`) COMMENT '设备编码唯一',
   KEY `idx_category_id` (`category_id`) COMMENT '按类别统计设备',
   KEY `idx_workshop_line` (`workshop_id`, `line_id`) COMMENT '按车间产线筛设备(移动端)',
-  KEY `idx_run_status` (`run_status`) COMMENT '异常/维修设备优先展示',
-  CONSTRAINT `fk_eqp_equipment_category_id` FOREIGN KEY (`category_id`) REFERENCES `eqp_category` (`id`),
-  CONSTRAINT `fk_eqp_equipment_manufacturer_id` FOREIGN KEY (`manufacturer_id`) REFERENCES `eqp_manufacturer` (`id`),
-  CONSTRAINT `fk_eqp_equipment_workshop_id` FOREIGN KEY (`workshop_id`) REFERENCES `base_workshop` (`id`),
-  CONSTRAINT `fk_eqp_equipment_line_id` FOREIGN KEY (`line_id`) REFERENCES `base_production_line` (`id`),
-  CONSTRAINT `fk_eqp_equipment_station_id` FOREIGN KEY (`station_id`) REFERENCES `base_workstation` (`id`),
-  CONSTRAINT `fk_eqp_equipment_manager_id` FOREIGN KEY (`manager_id`) REFERENCES `sys_user` (`id`)
+  KEY `idx_run_status` (`run_status`) COMMENT '异常/维修设备优先展示'
 ) ENGINE = InnoDB AUTO_INCREMENT = 1 DEFAULT CHARSET = utf8mb4 COMMENT = '设备台账表';
 
 DROP TABLE IF EXISTS `eqp_maintain_plan`;
@@ -1121,10 +1001,7 @@ CREATE TABLE `eqp_maintain_plan` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `uk_plan_no` (`plan_no`) COMMENT '计划编号唯一',
   KEY `idx_equipment_id` (`equipment_id`) COMMENT '按设备查计划',
-  KEY `idx_status_next` (`status`, `next_time`) COMMENT '定时任务扫描到期计划',
-  CONSTRAINT `fk_eqp_maintain_plan_equipment_id` FOREIGN KEY (`equipment_id`) REFERENCES `eqp_equipment` (`id`),
-  CONSTRAINT `fk_eqp_maintain_plan_category_id` FOREIGN KEY (`category_id`) REFERENCES `eqp_category` (`id`),
-  CONSTRAINT `fk_eqp_maintain_plan_handler_id` FOREIGN KEY (`handler_id`) REFERENCES `sys_user` (`id`)
+  KEY `idx_status_next` (`status`, `next_time`) COMMENT '定时任务扫描到期计划'
 ) ENGINE = InnoDB AUTO_INCREMENT = 1 DEFAULT CHARSET = utf8mb4 COMMENT = '保养计划表';
 
 DROP TABLE IF EXISTS `eqp_maintain_task`;
@@ -1149,11 +1026,7 @@ CREATE TABLE `eqp_maintain_task` (
   UNIQUE KEY `uk_task_no` (`task_no`) COMMENT '任务编号唯一',
   KEY `idx_equipment_id` (`equipment_id`) COMMENT '按设备查保养历史',
   KEY `idx_handler_status` (`handler_id`, `task_status`) COMMENT '维修人待办',
-  KEY `idx_status_plan_time` (`task_status`, `plan_time`) COMMENT '逾期扫描与完成率统计',
-  CONSTRAINT `fk_eqp_maintain_task_plan_id` FOREIGN KEY (`plan_id`) REFERENCES `eqp_maintain_plan` (`id`),
-  CONSTRAINT `fk_eqp_maintain_task_equipment_id` FOREIGN KEY (`equipment_id`) REFERENCES `eqp_equipment` (`id`),
-  CONSTRAINT `fk_eqp_maintain_task_handler_id` FOREIGN KEY (`handler_id`) REFERENCES `sys_user` (`id`),
-  CONSTRAINT `fk_eqp_maintain_task_audit_by` FOREIGN KEY (`audit_by`) REFERENCES `sys_user` (`id`)
+  KEY `idx_status_plan_time` (`task_status`, `plan_time`) COMMENT '逾期扫描与完成率统计'
 ) ENGINE = InnoDB AUTO_INCREMENT = 1 DEFAULT CHARSET = utf8mb4 COMMENT = '保养任务表';
 
 DROP TABLE IF EXISTS `eqp_spot_check_item`;
@@ -1168,8 +1041,7 @@ CREATE TABLE `eqp_spot_check_item` (
   `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
   `is_deleted` tinyint unsigned NOT NULL DEFAULT 0 COMMENT '逻辑删除',
   PRIMARY KEY (`id`),
-  KEY `idx_category_id` (`category_id`) COMMENT '按类别查点检项目',
-  CONSTRAINT `fk_eqp_spot_check_item_category_id` FOREIGN KEY (`category_id`) REFERENCES `eqp_category` (`id`)
+  KEY `idx_category_id` (`category_id`) COMMENT '按类别查点检项目'
 ) ENGINE = InnoDB AUTO_INCREMENT = 1 DEFAULT CHARSET = utf8mb4 COMMENT = '点检标准表';
 
 DROP TABLE IF EXISTS `eqp_spot_check_record`;
@@ -1188,10 +1060,7 @@ CREATE TABLE `eqp_spot_check_record` (
   `is_deleted` tinyint unsigned NOT NULL DEFAULT 0 COMMENT '逻辑删除',
   PRIMARY KEY (`id`),
   KEY `idx_equipment_time` (`equipment_id`, `check_time`) COMMENT '按设备查点检记录(关键设备未点检拦截开工)',
-  KEY `idx_check_result` (`check_result`, `check_time`) COMMENT '异常点检频率统计',
-  CONSTRAINT `fk_eqp_spot_check_record_equipment_id` FOREIGN KEY (`equipment_id`) REFERENCES `eqp_equipment` (`id`),
-  CONSTRAINT `fk_eqp_spot_check_record_item_id` FOREIGN KEY (`item_id`) REFERENCES `eqp_spot_check_item` (`id`),
-  CONSTRAINT `fk_eqp_spot_check_record_checker_id` FOREIGN KEY (`checker_id`) REFERENCES `sys_user` (`id`)
+  KEY `idx_check_result` (`check_result`, `check_time`) COMMENT '异常点检频率统计'
 ) ENGINE = InnoDB AUTO_INCREMENT = 1 DEFAULT CHARSET = utf8mb4 COMMENT = '点检记录表';
 
 DROP TABLE IF EXISTS `eqp_repair_order`;
@@ -1222,15 +1091,7 @@ CREATE TABLE `eqp_repair_order` (
   UNIQUE KEY `uk_repair_no` (`repair_no`) COMMENT '报修单号唯一',
   KEY `idx_equipment_time` (`equipment_id`, `create_time`) COMMENT '设备维修历史(重复报修关联)',
   KEY `idx_assign_status` (`assign_to`, `repair_status`) COMMENT '维修人待办',
-  KEY `idx_status` (`repair_status`) COMMENT '待分派/待验收工作台',
-  CONSTRAINT `fk_eqp_repair_order_equipment_id` FOREIGN KEY (`equipment_id`) REFERENCES `eqp_equipment` (`id`),
-  CONSTRAINT `fk_eqp_repair_order_line_id` FOREIGN KEY (`line_id`) REFERENCES `base_production_line` (`id`),
-  CONSTRAINT `fk_eqp_repair_order_fault_reason_id` FOREIGN KEY (`fault_reason_id`) REFERENCES `eqp_fault_reason` (`id`),
-  CONSTRAINT `fk_eqp_repair_order_real_fault_reason_id` FOREIGN KEY (`real_fault_reason_id`) REFERENCES `eqp_fault_reason` (`id`),
-  CONSTRAINT `fk_eqp_repair_order_reporter_id` FOREIGN KEY (`reporter_id`) REFERENCES `sys_user` (`id`),
-  CONSTRAINT `fk_eqp_repair_order_assign_to` FOREIGN KEY (`assign_to`) REFERENCES `sys_user` (`id`),
-  CONSTRAINT `fk_eqp_repair_order_relate_repair_id` FOREIGN KEY (`relate_repair_id`) REFERENCES `eqp_repair_order` (`id`),
-  CONSTRAINT `fk_eqp_repair_order_accept_by` FOREIGN KEY (`accept_by`) REFERENCES `sys_user` (`id`)
+  KEY `idx_status` (`repair_status`) COMMENT '待分派/待验收工作台'
 ) ENGINE = InnoDB AUTO_INCREMENT = 1 DEFAULT CHARSET = utf8mb4 COMMENT = '报修任务表';
 
 DROP TABLE IF EXISTS `eqp_run_record`;
@@ -1248,9 +1109,7 @@ CREATE TABLE `eqp_run_record` (
   `is_deleted` tinyint unsigned NOT NULL DEFAULT 0 COMMENT '逻辑删除',
   PRIMARY KEY (`id`),
   KEY `idx_equipment_start` (`equipment_id`, `start_time`) COMMENT 'OEE按设备+时段汇总(高频)',
-  KEY `idx_line_start` (`line_id`, `start_time`) COMMENT '产线维度OEE汇总',
-  CONSTRAINT `fk_eqp_run_record_equipment_id` FOREIGN KEY (`equipment_id`) REFERENCES `eqp_equipment` (`id`),
-  CONSTRAINT `fk_eqp_run_record_line_id` FOREIGN KEY (`line_id`) REFERENCES `base_production_line` (`id`)
+  KEY `idx_line_start` (`line_id`, `start_time`) COMMENT '产线维度OEE汇总'
 ) ENGINE = InnoDB AUTO_INCREMENT = 1 DEFAULT CHARSET = utf8mb4 COMMENT = '设备运行记录表';
 
 DROP TABLE IF EXISTS `eqp_oee_statistic`;
@@ -1274,10 +1133,7 @@ CREATE TABLE `eqp_oee_statistic` (
   `is_deleted` tinyint unsigned NOT NULL DEFAULT 0 COMMENT '逻辑删除',
   PRIMARY KEY (`id`),
   UNIQUE KEY `uk_date_eqp_line_shift` (`stat_date`, `equipment_id`, `line_id`, `shift_id`) COMMENT '统计维度唯一防重复计算',
-  KEY `idx_line_date` (`line_id`, `stat_date`) COMMENT '产线OEE趋势',
-  CONSTRAINT `fk_eqp_oee_statistic_equipment_id` FOREIGN KEY (`equipment_id`) REFERENCES `eqp_equipment` (`id`),
-  CONSTRAINT `fk_eqp_oee_statistic_line_id` FOREIGN KEY (`line_id`) REFERENCES `base_production_line` (`id`),
-  CONSTRAINT `fk_eqp_oee_statistic_shift_id` FOREIGN KEY (`shift_id`) REFERENCES `base_shift` (`id`)
+  KEY `idx_line_date` (`line_id`, `stat_date`) COMMENT '产线OEE趋势'
 ) ENGINE = InnoDB AUTO_INCREMENT = 1 DEFAULT CHARSET = utf8mb4 COMMENT = 'OEE统计表';
 
 DROP TABLE IF EXISTS `energy_record`;
@@ -1292,8 +1148,7 @@ CREATE TABLE `energy_record` (
   `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
   `is_deleted` tinyint unsigned NOT NULL DEFAULT 0 COMMENT '逻辑删除',
   PRIMARY KEY (`id`),
-  KEY `idx_equipment_collect` (`equipment_id`, `collect_time`) COMMENT '按设备+时段汇总能耗',
-  CONSTRAINT `fk_energy_record_equipment_id` FOREIGN KEY (`equipment_id`) REFERENCES `eqp_equipment` (`id`)
+  KEY `idx_equipment_collect` (`equipment_id`, `collect_time`) COMMENT '按设备+时段汇总能耗'
 ) ENGINE = InnoDB AUTO_INCREMENT = 1 DEFAULT CHARSET = utf8mb4 COMMENT = '能耗采集记录表';
 
 
@@ -1316,10 +1171,7 @@ CREATE TABLE `eqp_access_config` (
   `is_deleted` tinyint unsigned NOT NULL DEFAULT 0 COMMENT '逻辑删除',
   PRIMARY KEY (`id`),
   UNIQUE KEY `uk_equipment_point` (`equipment_id`, `collect_point`) COMMENT '同设备采集点唯一',
-  KEY `idx_line_process` (`line_id`, `process_id`) COMMENT '计数匹配任务时定位工序',
-  CONSTRAINT `fk_eqp_access_config_equipment_id` FOREIGN KEY (`equipment_id`) REFERENCES `eqp_equipment` (`id`),
-  CONSTRAINT `fk_eqp_access_config_line_id` FOREIGN KEY (`line_id`) REFERENCES `base_production_line` (`id`),
-  CONSTRAINT `fk_eqp_access_config_process_id` FOREIGN KEY (`process_id`) REFERENCES `craft_process` (`id`)
+  KEY `idx_line_process` (`line_id`, `process_id`) COMMENT '计数匹配任务时定位工序'
 ) ENGINE = InnoDB AUTO_INCREMENT = 1 DEFAULT CHARSET = utf8mb4 COMMENT = '设备接入配置表';
 
 DROP TABLE IF EXISTS `eqp_count_record`;
@@ -1341,11 +1193,7 @@ CREATE TABLE `eqp_count_record` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `uk_eqp_time_serial` (`equipment_id`, `collect_time`, `serial_no`(20)) COMMENT '重复上报去重(业务强制)',
   KEY `idx_task_process` (`task_id`, `process_id`) COMMENT '按任务查设备计数',
-  KEY `idx_match_status` (`match_status`, `collect_time`) COMMENT '待匹配/异常数据扫描',
-  CONSTRAINT `fk_eqp_count_record_equipment_id` FOREIGN KEY (`equipment_id`) REFERENCES `eqp_equipment` (`id`),
-  CONSTRAINT `fk_eqp_count_record_task_id` FOREIGN KEY (`task_id`) REFERENCES `prod_task` (`id`),
-  CONSTRAINT `fk_eqp_count_record_process_id` FOREIGN KEY (`process_id`) REFERENCES `craft_process` (`id`),
-  CONSTRAINT `fk_eqp_count_record_report_id` FOREIGN KEY (`report_id`) REFERENCES `prod_report` (`id`)
+  KEY `idx_match_status` (`match_status`, `collect_time`) COMMENT '待匹配/异常数据扫描'
 ) ENGINE = InnoDB AUTO_INCREMENT = 1 DEFAULT CHARSET = utf8mb4 COMMENT = '设备计数记录表';
 
 DROP TABLE IF EXISTS `eqp_count_error`;
@@ -1363,9 +1211,7 @@ CREATE TABLE `eqp_count_error` (
   `is_deleted` tinyint unsigned NOT NULL DEFAULT 0 COMMENT '逻辑删除',
   PRIMARY KEY (`id`),
   KEY `idx_handle_status` (`handle_status`, `create_time`) COMMENT '异常池待处理列表',
-  KEY `idx_equipment_id` (`equipment_id`) COMMENT '按设备查异常数据',
-  CONSTRAINT `fk_eqp_count_error_equipment_id` FOREIGN KEY (`equipment_id`) REFERENCES `eqp_equipment` (`id`),
-  CONSTRAINT `fk_eqp_count_error_handler_id` FOREIGN KEY (`handler_id`) REFERENCES `sys_user` (`id`)
+  KEY `idx_equipment_id` (`equipment_id`) COMMENT '按设备查异常数据'
 ) ENGINE = InnoDB AUTO_INCREMENT = 1 DEFAULT CHARSET = utf8mb4 COMMENT = '设备计数异常表';
 
 
@@ -1386,9 +1232,7 @@ CREATE TABLE `wage_piece_price` (
   `is_deleted` tinyint unsigned NOT NULL DEFAULT 0 COMMENT '逻辑删除',
   PRIMARY KEY (`id`),
   UNIQUE KEY `uk_process_product_effect` (`process_id`, `product_id`, `effect_date`) COMMENT '同工序同产品同生效日唯一',
-  KEY `idx_product_id` (`product_id`) COMMENT '按产品查单价',
-  CONSTRAINT `fk_wage_piece_price_process_id` FOREIGN KEY (`process_id`) REFERENCES `craft_process` (`id`),
-  CONSTRAINT `fk_wage_piece_price_product_id` FOREIGN KEY (`product_id`) REFERENCES `base_product` (`id`)
+  KEY `idx_product_id` (`product_id`) COMMENT '按产品查单价'
 ) ENGINE = InnoDB AUTO_INCREMENT = 1 DEFAULT CHARSET = utf8mb4 COMMENT = '工序计件单价表';
 
 DROP TABLE IF EXISTS `wage_piece_detail`;
@@ -1415,13 +1259,7 @@ CREATE TABLE `wage_piece_detail` (
   UNIQUE KEY `uk_report_id` (`report_id`) COMMENT '同一报工不重复计件(业务强制)',
   KEY `idx_user_date` (`user_id`, `stat_date`) COMMENT '员工按日期查本人计件(高频)',
   KEY `idx_date_process` (`stat_date`, `process_id`) COMMENT '按日期工序汇总金额',
-  KEY `idx_audit_status` (`audit_status`) COMMENT '待审核工作台',
-  CONSTRAINT `fk_wage_piece_detail_user_id` FOREIGN KEY (`user_id`) REFERENCES `sys_user` (`id`),
-  CONSTRAINT `fk_wage_piece_detail_task_id` FOREIGN KEY (`task_id`) REFERENCES `prod_task` (`id`),
-  CONSTRAINT `fk_wage_piece_detail_process_id` FOREIGN KEY (`process_id`) REFERENCES `craft_process` (`id`),
-  CONSTRAINT `fk_wage_piece_detail_product_id` FOREIGN KEY (`product_id`) REFERENCES `base_product` (`id`),
-  CONSTRAINT `fk_wage_piece_detail_report_id` FOREIGN KEY (`report_id`) REFERENCES `prod_report` (`id`),
-  CONSTRAINT `fk_wage_piece_detail_audit_by` FOREIGN KEY (`audit_by`) REFERENCES `sys_user` (`id`)
+  KEY `idx_audit_status` (`audit_status`) COMMENT '待审核工作台'
 ) ENGINE = InnoDB AUTO_INCREMENT = 1 DEFAULT CHARSET = utf8mb4 COMMENT = '计件工资明细表';
 
 
@@ -1459,9 +1297,7 @@ CREATE TABLE `qc_item` (
   `is_deleted` tinyint unsigned NOT NULL DEFAULT 0 COMMENT '逻辑删除',
   PRIMARY KEY (`id`),
   UNIQUE KEY `uk_item_code` (`item_code`) COMMENT '项目编码唯一',
-  KEY `idx_category_id` (`category_id`) COMMENT '分类下项目列表',
-  CONSTRAINT `fk_qc_item_category_id` FOREIGN KEY (`category_id`) REFERENCES `qc_item_category` (`id`),
-  CONSTRAINT `fk_qc_item_unit_id` FOREIGN KEY (`unit_id`) REFERENCES `base_unit` (`id`)
+  KEY `idx_category_id` (`category_id`) COMMENT '分类下项目列表'
 ) ENGINE = InnoDB AUTO_INCREMENT = 1 DEFAULT CHARSET = utf8mb4 COMMENT = '检验项目表';
 
 DROP TABLE IF EXISTS `qc_scheme`;
@@ -1485,11 +1321,7 @@ CREATE TABLE `qc_scheme` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `uk_code_version` (`scheme_code`, `version`) COMMENT '方案编码+版本唯一',
   KEY `idx_product_type_default` (`product_id`, `inspect_type`, `is_default`, `scheme_status`) COMMENT '检验单自动带出适用方案(高频)',
-  KEY `idx_customer_id` (`customer_id`) COMMENT '客户专用方案优先匹配',
-  CONSTRAINT `fk_qc_scheme_product_id` FOREIGN KEY (`product_id`) REFERENCES `base_product` (`id`),
-  CONSTRAINT `fk_qc_scheme_customer_id` FOREIGN KEY (`customer_id`) REFERENCES `base_customer` (`id`),
-  CONSTRAINT `fk_qc_scheme_audit_by` FOREIGN KEY (`audit_by`) REFERENCES `sys_user` (`id`),
-  CONSTRAINT `fk_qc_scheme_create_by` FOREIGN KEY (`create_by`) REFERENCES `sys_user` (`id`)
+  KEY `idx_customer_id` (`customer_id`) COMMENT '客户专用方案优先匹配'
 ) ENGINE = InnoDB AUTO_INCREMENT = 1 DEFAULT CHARSET = utf8mb4 COMMENT = '检验标准方案主表';
 
 DROP TABLE IF EXISTS `qc_scheme_item`;
@@ -1505,9 +1337,7 @@ CREATE TABLE `qc_scheme_item` (
   `is_deleted` tinyint unsigned NOT NULL DEFAULT 0 COMMENT '逻辑删除',
   PRIMARY KEY (`id`),
   UNIQUE KEY `uk_scheme_item` (`scheme_id`, `item_id`) COMMENT '同方案项目不重复',
-  KEY `idx_item_id` (`item_id`) COMMENT '项目被引用校验(删除拦截)',
-  CONSTRAINT `fk_qc_scheme_item_scheme_id` FOREIGN KEY (`scheme_id`) REFERENCES `qc_scheme` (`id`),
-  CONSTRAINT `fk_qc_scheme_item_item_id` FOREIGN KEY (`item_id`) REFERENCES `qc_item` (`id`)
+  KEY `idx_item_id` (`item_id`) COMMENT '项目被引用校验(删除拦截)'
 ) ENGINE = InnoDB AUTO_INCREMENT = 1 DEFAULT CHARSET = utf8mb4 COMMENT = '检验方案明细表';
 
 DROP TABLE IF EXISTS `qc_inspection`;
@@ -1540,15 +1370,7 @@ CREATE TABLE `qc_inspection` (
   KEY `idx_task_type` (`task_id`, `inspect_type`) COMMENT '首检未过拦截批量报工(高频校验)',
   KEY `idx_batch_no` (`batch_no`(20)) COMMENT '批次追溯查检验',
   KEY `idx_finish_order_id` (`finish_order_id`) COMMENT '完工单查入库检验',
-  KEY `idx_type_status_time` (`inspect_type`, `inspection_status`, `inspect_time`) COMMENT '各类待检任务列表与质量统计',
-  CONSTRAINT `fk_qc_inspection_task_id` FOREIGN KEY (`task_id`) REFERENCES `prod_task` (`id`),
-  CONSTRAINT `fk_qc_inspection_finish_order_id` FOREIGN KEY (`finish_order_id`) REFERENCES `prod_finish_order` (`id`),
-  CONSTRAINT `fk_qc_inspection_work_order_id` FOREIGN KEY (`work_order_id`) REFERENCES `prod_work_order` (`id`),
-  CONSTRAINT `fk_qc_inspection_product_id` FOREIGN KEY (`product_id`) REFERENCES `base_product` (`id`),
-  CONSTRAINT `fk_qc_inspection_customer_id` FOREIGN KEY (`customer_id`) REFERENCES `base_customer` (`id`),
-  CONSTRAINT `fk_qc_inspection_scheme_id` FOREIGN KEY (`scheme_id`) REFERENCES `qc_scheme` (`id`),
-  CONSTRAINT `fk_qc_inspection_inspector_id` FOREIGN KEY (`inspector_id`) REFERENCES `sys_user` (`id`),
-  CONSTRAINT `fk_qc_inspection_concession_by` FOREIGN KEY (`concession_by`) REFERENCES `sys_user` (`id`)
+  KEY `idx_type_status_time` (`inspect_type`, `inspection_status`, `inspect_time`) COMMENT '各类待检任务列表与质量统计'
 ) ENGINE = InnoDB AUTO_INCREMENT = 1 DEFAULT CHARSET = utf8mb4 COMMENT = '检验单主表(首末件/巡检/入库/发货统一)';
 
 DROP TABLE IF EXISTS `qc_inspection_item`;
@@ -1564,9 +1386,7 @@ CREATE TABLE `qc_inspection_item` (
   `is_deleted` tinyint unsigned NOT NULL DEFAULT 0 COMMENT '逻辑删除',
   PRIMARY KEY (`id`),
   KEY `idx_inspection_id` (`inspection_id`) COMMENT '按检验单查项目结果',
-  KEY `idx_item_result` (`item_id`, `judge_result`) COMMENT '按项目统计不合格率',
-  CONSTRAINT `fk_qc_inspection_item_inspection_id` FOREIGN KEY (`inspection_id`) REFERENCES `qc_inspection` (`id`),
-  CONSTRAINT `fk_qc_inspection_item_item_id` FOREIGN KEY (`item_id`) REFERENCES `qc_item` (`id`)
+  KEY `idx_item_result` (`item_id`, `judge_result`) COMMENT '按项目统计不合格率'
 ) ENGINE = InnoDB AUTO_INCREMENT = 1 DEFAULT CHARSET = utf8mb4 COMMENT = '检验项目结果表';
 
 
@@ -1604,12 +1424,7 @@ CREATE TABLE `andon_config` (
   `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
   `is_deleted` tinyint unsigned NOT NULL DEFAULT 0 COMMENT '逻辑删除',
   PRIMARY KEY (`id`),
-  UNIQUE KEY `uk_type_line` (`andon_type_id`, `line_id`) COMMENT '同类型同产线一条配置',
-  CONSTRAINT `fk_andon_config_andon_type_id` FOREIGN KEY (`andon_type_id`) REFERENCES `andon_type` (`id`),
-  CONSTRAINT `fk_andon_config_line_id` FOREIGN KEY (`line_id`) REFERENCES `base_production_line` (`id`),
-  CONSTRAINT `fk_andon_config_handle_role_id` FOREIGN KEY (`handle_role_id`) REFERENCES `sys_role` (`id`),
-  CONSTRAINT `fk_andon_config_handler_id` FOREIGN KEY (`handler_id`) REFERENCES `sys_user` (`id`),
-  CONSTRAINT `fk_andon_config_upgrade_to` FOREIGN KEY (`upgrade_to`) REFERENCES `sys_user` (`id`)
+  UNIQUE KEY `uk_type_line` (`andon_type_id`, `line_id`) COMMENT '同类型同产线一条配置'
 ) ENGINE = InnoDB AUTO_INCREMENT = 1 DEFAULT CHARSET = utf8mb4 COMMENT = '异常配置表';
 
 DROP TABLE IF EXISTS `andon_reason`;
@@ -1625,8 +1440,7 @@ CREATE TABLE `andon_reason` (
   `is_deleted` tinyint unsigned NOT NULL DEFAULT 0 COMMENT '逻辑删除',
   PRIMARY KEY (`id`),
   UNIQUE KEY `uk_reason_code` (`reason_code`) COMMENT '原因编码唯一',
-  KEY `idx_andon_type_id` (`andon_type_id`) COMMENT '按类型选原因',
-  CONSTRAINT `fk_andon_reason_andon_type_id` FOREIGN KEY (`andon_type_id`) REFERENCES `andon_type` (`id`)
+  KEY `idx_andon_type_id` (`andon_type_id`) COMMENT '按类型选原因'
 ) ENGINE = InnoDB AUTO_INCREMENT = 1 DEFAULT CHARSET = utf8mb4 COMMENT = '异常原因表';
 
 DROP TABLE IF EXISTS `andon_exception`;
@@ -1667,18 +1481,7 @@ CREATE TABLE `andon_exception` (
   KEY `idx_handler_status` (`handler_id`, `exception_status`) COMMENT '处理人待办(移动端)',
   KEY `idx_reporter_id` (`reporter_id`) COMMENT '发起人查本人异常',
   KEY `idx_type_time` (`andon_type_id`, `create_time`) COMMENT '按类型统计异常趋势',
-  KEY `idx_batch_no` (`batch_no`(20)) COMMENT '批次追溯查异常',
-  CONSTRAINT `fk_andon_exception_andon_type_id` FOREIGN KEY (`andon_type_id`) REFERENCES `andon_type` (`id`),
-  CONSTRAINT `fk_andon_exception_reason_id` FOREIGN KEY (`reason_id`) REFERENCES `andon_reason` (`id`),
-  CONSTRAINT `fk_andon_exception_real_reason_id` FOREIGN KEY (`real_reason_id`) REFERENCES `andon_reason` (`id`),
-  CONSTRAINT `fk_andon_exception_workshop_id` FOREIGN KEY (`workshop_id`) REFERENCES `base_workshop` (`id`),
-  CONSTRAINT `fk_andon_exception_line_id` FOREIGN KEY (`line_id`) REFERENCES `base_production_line` (`id`),
-  CONSTRAINT `fk_andon_exception_task_id` FOREIGN KEY (`task_id`) REFERENCES `prod_task` (`id`),
-  CONSTRAINT `fk_andon_exception_process_id` FOREIGN KEY (`process_id`) REFERENCES `craft_process` (`id`),
-  CONSTRAINT `fk_andon_exception_equipment_id` FOREIGN KEY (`equipment_id`) REFERENCES `eqp_equipment` (`id`),
-  CONSTRAINT `fk_andon_exception_repair_order_id` FOREIGN KEY (`repair_order_id`) REFERENCES `eqp_repair_order` (`id`),
-  CONSTRAINT `fk_andon_exception_reporter_id` FOREIGN KEY (`reporter_id`) REFERENCES `sys_user` (`id`),
-  CONSTRAINT `fk_andon_exception_handler_id` FOREIGN KEY (`handler_id`) REFERENCES `sys_user` (`id`)
+  KEY `idx_batch_no` (`batch_no`(20)) COMMENT '批次追溯查异常'
 ) ENGINE = InnoDB AUTO_INCREMENT = 1 DEFAULT CHARSET = utf8mb4 COMMENT = '现场生产异常表';
 
 DROP TABLE IF EXISTS `andon_handle_record`;
@@ -1695,10 +1498,7 @@ CREATE TABLE `andon_handle_record` (
   `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
   `is_deleted` tinyint unsigned NOT NULL DEFAULT 0 COMMENT '逻辑删除',
   PRIMARY KEY (`id`),
-  KEY `idx_exception_id` (`exception_id`, `action_time`) COMMENT '异常处理全过程履历',
-  CONSTRAINT `fk_andon_handle_record_exception_id` FOREIGN KEY (`exception_id`) REFERENCES `andon_exception` (`id`),
-  CONSTRAINT `fk_andon_handle_record_handler_id` FOREIGN KEY (`handler_id`) REFERENCES `sys_user` (`id`),
-  CONSTRAINT `fk_andon_handle_record_transfer_to` FOREIGN KEY (`transfer_to`) REFERENCES `sys_user` (`id`)
+  KEY `idx_exception_id` (`exception_id`, `action_time`) COMMENT '异常处理全过程履历'
 ) ENGINE = InnoDB AUTO_INCREMENT = 1 DEFAULT CHARSET = utf8mb4 COMMENT = '异常处理记录表';
 
 
@@ -1761,8 +1561,6 @@ CREATE TABLE `rpt_workshop_period` (
   `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
   `is_deleted` tinyint unsigned NOT NULL DEFAULT 0 COMMENT '逻辑删除',
   PRIMARY KEY (`id`),
-  UNIQUE KEY `uk_type_date_workshop` (`stat_type`, `stat_date`, `workshop_id`) COMMENT '统计维度唯一',
-  CONSTRAINT `fk_rpt_workshop_period_workshop_id` FOREIGN KEY (`workshop_id`) REFERENCES `base_workshop` (`id`)
+  UNIQUE KEY `uk_type_date_workshop` (`stat_type`, `stat_date`, `workshop_id`) COMMENT '统计维度唯一'
 ) ENGINE = InnoDB AUTO_INCREMENT = 1 DEFAULT CHARSET = utf8mb4 COMMENT = '车间生产时段统计表';
 
-SET FOREIGN_KEY_CHECKS = 1;
