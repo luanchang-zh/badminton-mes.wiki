@@ -17,7 +17,7 @@
 | Java 语言级别          | 21                   | `source`、`target`、`release` 统一为 21。   |
 | Spring Boot        | 4.0.7                | 采用 Spring Boot 4.0.x稳定主线，初始基线为 4.0.7。 |
 | Spring Framework   | 由 Spring Boot BOM 管理 | 不手动覆盖 Spring Framework 版本。            |
-| Maven              | 3.9.11               | 通过 Maven Wrapper 固定构建工具版本。            |
+| Maven              | 3.9.16               | 通过 Maven Wrapper 固定构建工具版本。            |
 | Vue                | 3.5.39               | 采用 Vue 3 当前稳定主线。                      |
 | Vite               | 8.1.3                | 采用 Vite 当前稳定主线。                       |
 | @vitejs/plugin-vue | 6.0.7                | 与 Vite 8 和 Vue 3 配套。                  |
@@ -45,7 +45,7 @@
 - `BACKEND-001` **强制** JDK 使用 21 LTS 最新稳定补丁版本，Java 语言级别、`source`、`target`、`release` 均使用 21。
   - 说明：Spring Boot 4.x 的最低 Java 基线为 17+，本项目统一选择 Java 21 LTS，以兼顾长期支持、虚拟线程等现代 JVM 能力和生态稳定性。
   - 约束：默认不启用 Java preview features；如需启用预览特性，必须先获得用户确认并在构建配置中显式声明。
-- `BACKEND-002` **强制** Spring Boot 使用 4.1.x 稳定主线，项目初始基线版本为 4.1.0；Spring Framework、Jackson、Tomcat/Jetty/Undertow、Logback、JUnit 等 Spring 生态依赖默认由 Spring Boot BOM 仲裁。
+- `BACKEND-002` **强制** Spring Boot 使用 4.0.x 稳定主线，项目初始基线版本为 4.0.7；Spring Framework、Jackson、Tomcat/Jetty/Undertow、Logback、JUnit 等 Spring 生态依赖默认由 Spring Boot BOM 仲裁。
   - 说明：不要手动混用 Spring Framework 6.x/7.x 或不同 Spring Boot 大版本依赖，避免运行期类冲突和 Jakarta EE API 不兼容。
 - `BACKEND-003` **强制** 后端 Web/API 使用 Jakarta 命名空间，不再使用 `javax.`* 旧包名。
   - 说明：Spring Boot 4 基于 Jakarta EE 新基线，Servlet、Validation、Persistence 等相关 API 应使用 `jakarta.`*。
