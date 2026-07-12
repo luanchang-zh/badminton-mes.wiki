@@ -53,6 +53,7 @@ WHERE id = 1001 AND order_status = 0 AND is_deleted = 0
 -- 受影响行数=0:要么已被并发下达,要么缺 BOM/路线,应用层查明原因提示
 
 -- 1.3 齐套分析(按工单一次性算出所有物料的齐套结果;先删旧结果再写入,同一事务)
+-- 净可用为负(锁定+在检>可用)时截 0，与 wiki/16 及应用层实现一致
 START TRANSACTION;
 
 UPDATE kit_analysis SET is_deleted = 1, update_time = NOW()
@@ -64,14 +65,14 @@ INSERT INTO kit_analysis
 SELECT t1.work_order_id,
        t1.material_id,
        t1.require_quantity - t1.issued_quantity,
-       IFNULL(t2.available_quantity - t2.locked_quantity - t2.checking_quantity, 0),
+       GREATEST(IFNULL(t2.available_quantity - t2.locked_quantity - t2.checking_quantity, 0), 0),
        IFNULL(t2.transit_quantity, 0),
        GREATEST((t1.require_quantity - t1.issued_quantity)
-                - IFNULL(t2.available_quantity - t2.locked_quantity - t2.checking_quantity, 0), 0),
+                - GREATEST(IFNULL(t2.available_quantity - t2.locked_quantity - t2.checking_quantity, 0), 0), 0),
        CASE
          WHEN (t1.require_quantity - t1.issued_quantity)
-              <= IFNULL(t2.available_quantity - t2.locked_quantity - t2.checking_quantity, 0) THEN 1
-         WHEN IFNULL(t2.available_quantity - t2.locked_quantity - t2.checking_quantity, 0) > 0 THEN 2
+              <= GREATEST(IFNULL(t2.available_quantity - t2.locked_quantity - t2.checking_quantity, 0), 0) THEN 1
+         WHEN GREATEST(IFNULL(t2.available_quantity - t2.locked_quantity - t2.checking_quantity, 0), 0) > 0 THEN 2
          ELSE 3
        END,
        NOW()
