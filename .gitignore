@@ -1,2 +1,4 @@
 /diagrams/
-/database/
+/database/*
+!/database/changes/
+!/database/changes/*.md
