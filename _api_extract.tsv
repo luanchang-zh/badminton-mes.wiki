@@ -1,0 +1,353 @@
+module|controller|method|path|summary|reqBody|returnType|handler|roles
+andon|AndonConfigurationController|POST|/api/andon/configurations|创建安灯处理配置|AndonConfigurationSaveReqVO|CommonResult<Long>|create|ADMIN,WORKSHOP_MANAGER
+andon|AndonConfigurationController|PUT|/api/andon/configurations/{id}|修改指定安灯处理配置|AndonConfigurationSaveReqVO|CommonResult<Void>|update|ADMIN,WORKSHOP_MANAGER
+andon|AndonConfigurationController|DELETE|/api/andon/configurations/{id}|删除指定安灯处理配置||CommonResult<Void>|delete|ADMIN,WORKSHOP_MANAGER
+andon|AndonConfigurationController|GET|/api/andon/configurations/{id}|查询单个安灯处理配置||CommonResult<AndonConfigurationRespVO>|get|ADMIN,WORKSHOP_MANAGER,TEAM_LEADER,OPERATOR,INSPECTOR
+andon|AndonConfigurationController|GET|/api/andon/configurations/page|分页查询安灯处理配置||CommonResult<PageResult<AndonConfigurationRespVO>>|page|ADMIN,WORKSHOP_MANAGER,TEAM_LEADER,OPERATOR,INSPECTOR
+andon|AndonEventController|POST|/api/andon/events|发起安灯异常事件|AndonEventCreateReqVO|CommonResult<Long>|create|ADMIN,WORKSHOP_MANAGER,TEAM_LEADER,OPERATOR,INSPECTOR
+andon|AndonEventController|PUT|/api/andon/events/{id}/confirm|确认待确认事件|AndonEventActionReqVO|CommonResult<Void>|confirm|ADMIN,WORKSHOP_MANAGER,TEAM_LEADER,OPERATOR,INSPECTOR
+andon|AndonEventController|PUT|/api/andon/events/{id}/start-processing|开始处理已确认事件|AndonEventActionReqVO|CommonResult<Void>|startProcessing|ADMIN,WORKSHOP_MANAGER,TEAM_LEADER,OPERATOR,INSPECTOR
+andon|AndonEventController|PUT|/api/andon/events/{id}/transfer|转派确认后或处理中的事件|AndonEventActionReqVO|CommonResult<Void>|transfer|ADMIN,WORKSHOP_MANAGER,TEAM_LEADER,OPERATOR,INSPECTOR
+andon|AndonEventController|PUT|/api/andon/events/{id}/complete|提交事件处理完成结果|AndonEventActionReqVO|CommonResult<Void>|complete|ADMIN,WORKSHOP_MANAGER,TEAM_LEADER,OPERATOR,INSPECTOR
+andon|AndonEventController|PUT|/api/andon/events/{id}/close|管理确认并关闭待关闭事件|AndonEventActionReqVO|CommonResult<Void>|close|ADMIN,WORKSHOP_MANAGER,TEAM_LEADER
+andon|AndonEventController|PUT|/api/andon/events/{id}/escalate|人工升级确认后或处理中的事件|AndonEventActionReqVO|CommonResult<Void>|escalate|ADMIN,WORKSHOP_MANAGER,TEAM_LEADER,OPERATOR,INSPECTOR
+andon|AndonEventController|GET|/api/andon/events/{id}|查询单个安灯事件详情||CommonResult<AndonEventRespVO>|get|ADMIN,WORKSHOP_MANAGER,TEAM_LEADER,OPERATOR,INSPECTOR
+andon|AndonEventController|GET|/api/andon/events/page|按组合条件分页查询安灯事件||CommonResult<PageResult<AndonEventRespVO>>|page|ADMIN,WORKSHOP_MANAGER,TEAM_LEADER,OPERATOR,INSPECTOR
+andon|AndonEventController|GET|/api/andon/events/{id}/process-logs|查询事件过程日志||CommonResult<List<AndonProcessLogRespVO>>|processLogs|ADMIN,WORKSHOP_MANAGER,TEAM_LEADER,OPERATOR,INSPECTOR
+andon|AndonReasonController|POST|/api/andon/reasons|创建安灯异常原因|AndonReasonSaveReqVO|CommonResult<Long>|create|ADMIN,WORKSHOP_MANAGER
+andon|AndonReasonController|PUT|/api/andon/reasons/{id}|修改指定安灯异常原因|AndonReasonSaveReqVO|CommonResult<Void>|update|ADMIN,WORKSHOP_MANAGER
+andon|AndonReasonController|DELETE|/api/andon/reasons/{id}|删除指定安灯异常原因||CommonResult<Void>|delete|ADMIN,WORKSHOP_MANAGER
+andon|AndonReasonController|GET|/api/andon/reasons/{id}|查询单个安灯异常原因||CommonResult<AndonReasonRespVO>|get|ADMIN,WORKSHOP_MANAGER,TEAM_LEADER,OPERATOR,INSPECTOR
+andon|AndonReasonController|GET|/api/andon/reasons/page|分页查询安灯异常原因||CommonResult<PageResult<AndonReasonRespVO>>|page|ADMIN,WORKSHOP_MANAGER,TEAM_LEADER,OPERATOR,INSPECTOR
+andon|AndonTypeController|POST|/api/andon/types|创建安灯类型|AndonTypeSaveReqVO|CommonResult<Long>|create|ADMIN,WORKSHOP_MANAGER
+andon|AndonTypeController|PUT|/api/andon/types/{id}|修改指定安灯类型|AndonTypeSaveReqVO|CommonResult<Void>|update|ADMIN,WORKSHOP_MANAGER
+andon|AndonTypeController|DELETE|/api/andon/types/{id}|删除指定安灯类型||CommonResult<Void>|delete|ADMIN,WORKSHOP_MANAGER
+andon|AndonTypeController|GET|/api/andon/types/{id}|查询单个安灯类型||CommonResult<AndonTypeRespVO>|get|ADMIN,WORKSHOP_MANAGER,TEAM_LEADER,OPERATOR,INSPECTOR
+andon|AndonTypeController|GET|/api/andon/types/page|分页查询安灯类型||CommonResult<PageResult<AndonTypeRespVO>>|page|ADMIN,WORKSHOP_MANAGER,TEAM_LEADER,OPERATOR,INSPECTOR
+barcode|BarcodeApplicationRuleController|POST|/api/barcode/application_rules|新增条码应用规则|BarcodeApplicationRuleSaveReqVO|CommonResult<Long>|createBarcodeApplicationRule|ADMIN,R
+barcode|BarcodeApplicationRuleController|PUT|/api/barcode/application_rules/{id}|修改条码应用规则|BarcodeApplicationRuleSaveReqVO|CommonResult<Void>|updateBarcodeApplicationRule|ADMIN,R
+barcode|BarcodeApplicationRuleController|PUT|/api/barcode/application_rules/{id}/enable|启用应用规则，启用前校验条码类型、条码规则和标签模板均处于启用状态||CommonResult<Void>|enableBarcodeApplicationRule|ADMIN,R
+barcode|BarcodeApplicationRuleController|PUT|/api/barcode/application_rules/{id}/disable|停用应用规则||CommonResult<Void>|disableBarcodeApplicationRule|ADMIN,R
+barcode|BarcodeApplicationRuleController|DELETE|/api/barcode/application_rules/{id}|删除未使用的应用规则(逻辑删除)||CommonResult<Void>|deleteBarcodeApplicationRule|ADMIN,R
+barcode|BarcodeApplicationRuleController|GET|/api/barcode/application_rules/page|分页查询应用规则||CommonResult<PageResult<BarcodeApplicationRuleRespVO>>|getBarcodeApplicationRulePage|
+barcode|BarcodeApplicationRuleController|GET|/api/barcode/application_rules/options|查询生成条码时可用的启用应用规则选项，默认规则在前||CommonResult<List<BarcodeApplicationRuleRespVO>>|getBarcodeApplicationRuleOptions|
+barcode|BarcodeApplicationRuleController|GET|/api/barcode/application_rules/{id}|查询应用规则详情||CommonResult<BarcodeApplicationRuleRespVO>|getBarcodeApplicationRule|
+barcode|BarcodeInstanceController|POST|/api/barcode/instances/generate|生成批次码|BarcodeGenerateReqVO|CommonResult<BarcodeGenerateRespVO>|generateBarcode|ADMIN,R
+barcode|BarcodeInstanceController|POST|/api/barcode/instances/batch_generate|批量生成批次码，单次上限 500|BarcodeBatchGenerateReqVO|CommonResult<List<BarcodeGenerateRespVO>>|batchGenerateBarcodes|ADMIN,R
+barcode|BarcodeInstanceController|POST|/api/barcode/instances/import|导入外部批次码：JSON 数组同步导入，单次上限 500，部分成功并返回 逐条失败原因(M1 待确认事项②口径)|BarcodeImportReqVO|CommonResult<BarcodeImportRespVO>|importBarcodes|ADMIN,R
+barcode|BarcodeInstanceController|POST|/api/barcode/instances/parse|解析条码值，返回条码事实与业务对象上下文|BarcodeParseReqVO|CommonResult<BarcodeParseRespVO>|parseBarcode|
+barcode|BarcodeInstanceController|POST|/api/barcode/instances/{id}/print|记录打印动作并返回预览数据，不驱动真实打印机(已冻结决策)|BarcodePrintReqVO|CommonResult<BarcodePrintRespVO>|printBarcode|ADMIN,R
+barcode|BarcodeInstanceController|PUT|/api/barcode/instances/{id}/cancel|作废未使用条码；已使用条码不能作废|BarcodeCancelReqVO|CommonResult<Void>|cancelBarcode|ADMIN,R
+barcode|BarcodeInstanceController|GET|/api/barcode/instances/page|分页查询条码实例||CommonResult<PageResult<BarcodeInstanceRespVO>>|getBarcodeInstancePage|
+barcode|BarcodeInstanceController|GET|/api/barcode/instances/{id}/use_records|查询条码扫码使用记录，按业务发生时间倒序||CommonResult<List<BarcodeUseRecordRespVO>>|getBarcodeUseRecords|
+barcode|BarcodeInstanceController|GET|/api/barcode/instances/{id}|查询条码详情||CommonResult<BarcodeInstanceRespVO>|getBarcodeInstance|
+barcode|BarcodeRuleController|POST|/api/barcode/rules|新增条码规则及组成明细|BarcodeRuleSaveReqVO|CommonResult<Long>|createBarcodeRule|ADMIN,R
+barcode|BarcodeRuleController|PUT|/api/barcode/rules/{id}|修改条码规则并整体重写组成明细，只影响新生成条码|BarcodeRuleSaveReqVO|CommonResult<Void>|updateBarcodeRule|ADMIN,R
+barcode|BarcodeRuleController|PUT|/api/barcode/rules/{id}/enable|启用条码规则||CommonResult<Void>|enableBarcodeRule|ADMIN,R
+barcode|BarcodeRuleController|PUT|/api/barcode/rules/{id}/disable|停用条码规则||CommonResult<Void>|disableBarcodeRule|ADMIN,R
+barcode|BarcodeRuleController|DELETE|/api/barcode/rules/{id}|删除未使用的条码规则(逻辑删除)||CommonResult<Void>|deleteBarcodeRule|ADMIN,R
+barcode|BarcodeRuleController|POST|/api/barcode/rules/preview|预览规则生成结果，不落库、不消耗真实流水|BarcodeRulePreviewReqVO|CommonResult<BarcodeRulePreviewRespVO>|previewBarcodeRule|
+barcode|BarcodeRuleController|POST|/api/barcode/rules/validate|校验规则配置合法性，返回逐条错误说明|BarcodeRuleValidateReqVO|CommonResult<BarcodeRuleValidateRespVO>|validateBarcodeRule|
+barcode|BarcodeRuleController|GET|/api/barcode/rules/page|分页查询条码规则||CommonResult<PageResult<BarcodeRuleRespVO>>|getBarcodeRulePage|
+barcode|BarcodeRuleController|GET|/api/barcode/rules/{id}|查询规则详情，含组成明细||CommonResult<BarcodeRuleRespVO>|getBarcodeRule|
+barcode|BarcodeTemplateController|POST|/api/barcode/templates|新增标签模板及字段配置|BarcodeTemplateSaveReqVO|CommonResult<Long>|createBarcodeTemplate|ADMIN,R
+barcode|BarcodeTemplateController|PUT|/api/barcode/templates/{id}|修改标签模板：已被应用规则绑定时保留原版本并生成升版本新行|BarcodeTemplateSaveReqVO|CommonResult<Void>|updateBarcodeTemplate|ADMIN,R
+barcode|BarcodeTemplateController|PUT|/api/barcode/templates/{id}/enable|启用标签模板||CommonResult<Void>|enableBarcodeTemplate|ADMIN,R
+barcode|BarcodeTemplateController|PUT|/api/barcode/templates/{id}/disable|停用标签模板||CommonResult<Void>|disableBarcodeTemplate|ADMIN,R
+barcode|BarcodeTemplateController|POST|/api/barcode/templates/preview|返回模板打印预览数据|BarcodeTemplatePreviewReqVO|CommonResult<BarcodeTemplatePreviewRespVO>|previewBarcodeTemplate|
+barcode|BarcodeTemplateController|GET|/api/barcode/templates/page|分页查询标签模板||CommonResult<PageResult<BarcodeTemplateRespVO>>|getBarcodeTemplatePage|
+barcode|BarcodeTemplateController|GET|/api/barcode/templates/{id}|查询模板详情，含字段配置||CommonResult<BarcodeTemplateRespVO>|getBarcodeTemplate|
+barcode|BarcodeTypeController|POST|/api/barcode/types|新增条码类型|BarcodeTypeSaveReqVO|CommonResult<Long>|createBarcodeType|ADMIN,R
+barcode|BarcodeTypeController|PUT|/api/barcode/types/{id}|修改条码类型基础信息|BarcodeTypeSaveReqVO|CommonResult<Void>|updateBarcodeType|ADMIN,R
+barcode|BarcodeTypeController|PUT|/api/barcode/types/{id}/enable|启用条码类型||CommonResult<Void>|enableBarcodeType|ADMIN,R
+barcode|BarcodeTypeController|PUT|/api/barcode/types/{id}/disable|停用条码类型，停用后不允许新建相关应用规则||CommonResult<Void>|disableBarcodeType|ADMIN,R
+barcode|BarcodeTypeController|DELETE|/api/barcode/types/{id}|删除条码类型(逻辑删除)，已被条码规则或应用规则使用时拒绝||CommonResult<Void>|deleteBarcodeType|ADMIN,R
+barcode|BarcodeTypeController|GET|/api/barcode/types/page|分页查询条码类型||CommonResult<PageResult<BarcodeTypeRespVO>>|getBarcodeTypePage|
+barcode|BarcodeTypeController|GET|/api/barcode/types/options|查询启用条码类型选项，供规则/应用规则配置下拉使用||CommonResult<List<BarcodeTypeRespVO>>|getEnabledBarcodeTypeOptions|
+barcode|BarcodeTypeController|GET|/api/barcode/types/{id}|查询条码类型详情||CommonResult<BarcodeTypeRespVO>|getBarcodeType|
+craft|CraftProcessController|POST|/api/craft/processes|创建工序|CraftProcessSaveReqVO|CommonResult<Long>|createProcess|ADMIN,R
+craft|CraftProcessController|PUT|/api/craft/processes/{id}|按预期版本修改工序|CraftProcessUpdateReqVO|CommonResult<Void>|updateProcess|ADMIN,R
+craft|CraftProcessController|PUT|/api/craft/processes/{id}/status|按预期版本启用或停用工序|CraftProcessStatusReqVO|CommonResult<Void>|updateProcessStatus|ADMIN,R
+craft|CraftProcessController|DELETE|/api/craft/processes/{id}|按预期版本逻辑删除工序||CommonResult<Void>|deleteProcess|ADMIN,R
+craft|CraftProcessController|GET|/api/craft/processes/{id}|查询工序详情||CommonResult<CraftProcessRespVO>|getProcess|
+craft|CraftProcessController|GET|/api/craft/processes/rules|按主键集合批量查询启用工序的执行规则||CommonResult<List<CraftProcessRuleRespVO>>|getProcessRules|
+craft|CraftProcessController|GET|/api/craft/processes/page|分页查询工序||CommonResult<PageResult<CraftProcessRespVO>>|getProcessPage|
+craft|CraftProcessController|GET|/api/craft/processes/{id}/change_logs|分页查询工序变更日志||CommonResult<PageResult<CraftProcessChangeLogRespVO>>|getProcessChangeLogPage|
+craft|CraftProcessDefectReasonController|POST|/api/craft/processes/{id}/defect_reasons|为工序新增不良原因|CraftProcessDefectReasonSaveReqVO|CommonResult<Long>|createProcessDefectReason|ADMIN,R
+craft|CraftProcessDefectReasonController|PUT|/api/craft/processes/{id}/defect_reasons/{reason_id}|按预期版本修改工序不良原因|CraftProcessDefectReasonUpdateReqVO|CommonResult<Void>|updateProcessDefectReason|ADMIN,R
+craft|CraftProcessDefectReasonController|DELETE|/api/craft/processes/{id}/defect_reasons/{reason_id}|按预期版本逻辑删除工序不良原因||CommonResult<Void>|deleteProcessDefectReason|ADMIN,R
+craft|CraftProcessDefectReasonController|GET|/api/craft/processes/{id}/defect_reasons|查询工序不良原因列表||CommonResult<List<CraftProcessDefectReasonRespVO>>|getProcessDefectReasons|
+craft|CraftProcessSopController|POST|/api/craft/processes/{id}/sops|为工序新增 SOP|CraftProcessSopSaveReqVO|CommonResult<Long>|createProcessSop|ADMIN,R
+craft|CraftProcessSopController|PUT|/api/craft/processes/{id}/sops/{sop_id}|按预期版本修改工序 SOP|CraftProcessSopUpdateReqVO|CommonResult<Void>|updateProcessSop|ADMIN,R
+craft|CraftProcessSopController|DELETE|/api/craft/processes/{id}/sops/{sop_id}|按预期版本逻辑删除工序 SOP||CommonResult<Void>|deleteProcessSop|ADMIN,R
+craft|CraftProcessSopController|GET|/api/craft/processes/{id}/sops|查询工序 SOP 列表||CommonResult<List<CraftProcessSopRespVO>>|getProcessSops|
+craft|CraftRouteController|POST|/api/craft/routes|创建草稿工艺路线聚合|CraftRouteSaveReqVO|CommonResult<Long>|createRoute|ADMIN,R
+craft|CraftRouteController|PUT|/api/craft/routes/{id}|按预期版本修改草稿路线聚合|CraftRouteUpdateReqVO|CommonResult<Void>|updateRoute|ADMIN,R
+craft|CraftRouteController|PUT|/api/craft/routes/{id}/approve|按预期版本审核草稿路线生效|CraftRouteStatusReqVO|CommonResult<Void>|approveRoute|ADMIN,R
+craft|CraftRouteController|PUT|/api/craft/routes/{id}/disable|按预期版本停用生效路线|CraftRouteStatusReqVO|CommonResult<Void>|disableRoute|ADMIN,R
+craft|CraftRouteController|POST|/api/craft/routes/{id}/versions|基于生效路线创建新业务版本草稿|CraftRouteNewVersionReqVO|CommonResult<Long>|createRouteVersion|ADMIN,R
+craft|CraftRouteController|DELETE|/api/craft/routes/{id}|按预期版本逻辑删除草稿路线聚合||CommonResult<Void>|deleteRoute|ADMIN,R
+craft|CraftRouteController|GET|/api/craft/routes/default|查询产品默认生效路线聚合详情||CommonResult<CraftRouteRespVO>|getDefaultRoute|
+craft|CraftRouteController|GET|/api/craft/routes/page|分页查询路线主档||CommonResult<PageResult<CraftRouteRespVO>>|getRoutePage|
+craft|CraftRouteController|GET|/api/craft/routes/{id}|查询路线聚合详情||CommonResult<CraftRouteRespVO>|getRoute|
+craft|CraftRouteController|GET|/api/craft/routes/{id}/change_logs|分页查询路线变更日志||CommonResult<PageResult<CraftRouteChangeLogRespVO>>|getRouteChangeLogPage|
+device|DeviceAccessConfigController|POST|/api/device/access-configs|新建设备接入配置|DeviceAccessConfigSaveReqVO|CommonResult<Long>|create|ADMIN,WORKSHOP_MANAGER
+device|DeviceAccessConfigController|PUT|/api/device/access-configs/{id}|修改指定接入配置的可维护字段|DeviceAccessConfigSaveReqVO|CommonResult<Void>|update|ADMIN,WORKSHOP_MANAGER
+device|DeviceAccessConfigController|DELETE|/api/device/access-configs/{id}|逻辑删除指定接入配置||CommonResult<Void>|delete|ADMIN,WORKSHOP_MANAGER
+device|DeviceAccessConfigController|GET|/api/device/access-configs/{id}|查询单个未删除接入配置的完整详情||CommonResult<DeviceAccessConfigRespVO>|get|ADMIN,PMC,WORKSHOP_MANAGER,TEAM_LEADER,OPERATOR
+device|DeviceAccessConfigController|GET|/api/device/access-configs/page|分页查询未删除的设备接入配置||CommonResult<PageResult<DeviceAccessConfigRespVO>>|page|ADMIN,PMC,WORKSHOP_MANAGER,TEAM_LEADER,OPERATOR
+device|DeviceCommissioningController|POST|/api/device/commissioning-records|登记一次设备接入联调结果|DeviceCommissioningSaveReqVO|CommonResult<Long>|create|ADMIN,WORKSHOP_MANAGER
+device|DeviceCommissioningController|GET|/api/device/commissioning-records/{id}|查询单条设备联调记录详情||CommonResult<DeviceCommissioningRespVO>|get|ADMIN,PMC,WORKSHOP_MANAGER,TEAM_LEADER,OPERATOR
+device|DeviceCommissioningController|GET|/api/device/commissioning-records/page|分页检索设备联调历史||CommonResult<PageResult<DeviceCommissioningRespVO>>|page|ADMIN,PMC,WORKSHOP_MANAGER,TEAM_LEADER,OPERATOR
+device|DeviceCountExceptionController|GET|/api/device/count-exceptions/{id}|查询单条设备计数异常详情||CommonResult<DeviceCountExceptionRespVO>|get|ADMIN,PMC,WORKSHOP_MANAGER,TEAM_LEADER,OPERATOR
+device|DeviceCountExceptionController|GET|/api/device/count-exceptions/page|分页检索设备计数异常||CommonResult<PageResult<DeviceCountExceptionRespVO>>|page|ADMIN,PMC,WORKSHOP_MANAGER,TEAM_LEADER,OPERATOR
+device|DeviceCountExceptionController|PUT|/api/device/count-exceptions/{id}/process|人工结束一条待处理计数异常|DeviceCountExceptionResolveReqVO|CommonResult<Void>|process|ADMIN,WORKSHOP_MANAGER,TEAM_LEADER
+device|DeviceCountRecordController|POST|/api/device/count-records/report|接收并处理一条设备计数报文|DeviceCountReportReqVO|CommonResult<DeviceCountReportRespVO>|report|ADMIN,WORKSHOP_MANAGER,TEAM_LEADER,OPERATOR
+device|DeviceCountRecordController|GET|/api/device/count-records/{id}|查询单条设备计数原始记录||CommonResult<DeviceCountRecordRespVO>|get|ADMIN,PMC,WORKSHOP_MANAGER,TEAM_LEADER,OPERATOR
+device|DeviceCountRecordController|GET|/api/device/count-records/page|分页检索设备计数原始记录||CommonResult<PageResult<DeviceCountRecordRespVO>>|page|ADMIN,PMC,WORKSHOP_MANAGER,TEAM_LEADER,OPERATOR
+equipment|EquipmentCategoryController|POST|/api/equipment/categories|创建设备类别，编码唯一性和父类别可用性由 Service 校验|EquipmentCategorySaveReqVO|CommonResult<Long>|createEquipmentCategory|
+equipment|EquipmentCategoryController|PUT|/api/equipment/categories/{id}|修改指定设备类别；更换父类别时由 Service 防止自引用或形成循环层级|EquipmentCategorySaveReqVO|CommonResult<Void>|updateEquipmentCategory|
+equipment|EquipmentCategoryController|DELETE|/api/equipment/categories/{id}|逻辑删除设备类别||CommonResult<Void>|deleteEquipmentCategory|
+equipment|EquipmentCategoryController|GET|/api/equipment/categories/{id}|按主键查询未逻辑删除的设备类别详情||CommonResult<EquipmentCategoryRespVO>|getEquipmentCategory|
+equipment|EquipmentCategoryController|GET|/api/equipment/categories/page|按关键字、父类别和启停状态组合分页查询设备类别||CommonResult<PageResult<EquipmentCategoryRespVO>>|getEquipmentCategoryPage|
+equipment|EquipmentFaultPrincipleController|POST|/api/equipment/fault-principles|创建设备故障原理，可通过类别主键限定其适用范围|EquipmentFaultPrincipleSaveReqVO|CommonResult<Long>|createEquipmentFaultPrinciple|
+equipment|EquipmentFaultPrincipleController|PUT|/api/equipment/fault-principles/{id}|修改指定故障原理的定义、建议方案、排序及启停状态|EquipmentFaultPrincipleSaveReqVO|CommonResult<Void>|updateEquipmentFaultPrinciple|
+equipment|EquipmentFaultPrincipleController|DELETE|/api/equipment/fault-principles/{id}|逻辑删除指定故障原理，关联报修任务等引用约束由 Service 校验||CommonResult<Void>|deleteEquipmentFaultPrinciple|
+equipment|EquipmentFaultPrincipleController|GET|/api/equipment/fault-principles/{id}|按主键查询未逻辑删除的设备故障原理详情||CommonResult<EquipmentFaultPrincipleRespVO>|getEquipmentFaultPrinciple|
+equipment|EquipmentFaultPrincipleController|GET|/api/equipment/fault-principles/page|按关键字、适用设备类别、故障等级和启停状态分页查询故障原理||CommonResult<PageResult<EquipmentFaultPrincipleRespVO>>|getEquipmentFaultPrinciplePage|
+equipment|EquipmentLedgerController|POST|/api/equipment/ledgers|创建设备台账并校验其类别、制造商及组织归属信息|EquipmentLedgerSaveReqVO|CommonResult<Long>|createEquipmentLedger|
+equipment|EquipmentLedgerController|PUT|/api/equipment/ledgers/{id}|修改指定设备的基础资料、组织归属、业务状态和启停状态|EquipmentLedgerSaveReqVO|CommonResult<Void>|updateEquipmentLedger|
+equipment|EquipmentLedgerController|DELETE|/api/equipment/ledgers/{id}|逻辑删除设备台账，保养、报修等业务引用存在时由 Service 拒绝删除||CommonResult<Void>|deleteEquipmentLedger|
+equipment|EquipmentLedgerController|GET|/api/equipment/ledgers/{id}|按主键查询未逻辑删除的设备台账详情||CommonResult<EquipmentLedgerRespVO>|getEquipmentLedger|
+equipment|EquipmentLedgerController|GET|/api/equipment/ledgers/page|按关键字、类别、制造商、设备状态、组织归属和启停状态分页查询设备||CommonResult<PageResult<EquipmentLedgerRespVO>>|getEquipmentLedgerPage|
+equipment|EquipmentMaintenancePlanController|POST|/api/equipment/maintenance-plans|创建保养计划|EquipmentMaintenancePlanSaveReqVO|CommonResult<Long>|createEquipmentMaintenancePlan|ADMIN,R
+equipment|EquipmentMaintenancePlanController|PUT|/api/equipment/maintenance-plans/{id}|修改指定保养计划；计划已有历史任务时能否更换设备由 Service 校验|EquipmentMaintenancePlanSaveReqVO|CommonResult<Void>|updateEquipmentMaintenancePlan|ADMIN,R
+equipment|EquipmentMaintenancePlanController|DELETE|/api/equipment/maintenance-plans/{id}|逻辑删除保养计划；存在保养记录的计划会被业务规则拒绝删除||CommonResult<Void>|deleteEquipmentMaintenancePlan|ADMIN,R
+equipment|EquipmentMaintenancePlanController|GET|/api/equipment/maintenance-plans/{id}|查询保养计划详情||CommonResult<EquipmentMaintenancePlanRespVO>|getEquipmentMaintenancePlan|ADMIN,R
+equipment|EquipmentMaintenancePlanController|GET|/api/equipment/maintenance-plans/page|按关键字、设备、类型、启停状态及下次保养时间区间分页查询计划||CommonResult<PageResult<EquipmentMaintenancePlanRespVO>>|getEquipmentMaintenancePlanPage|ADMIN,R
+equipment|EquipmentMaintenanceRecordController|POST|/api/equipment/maintenance-records|创建待处理的保养任务，客户端传入的执行态字段不会绕过 Service 的初始化规则|EquipmentMaintenanceRecordSaveReqVO|CommonResult<Long>|createEquipmentMaintenanceRecord|ADMIN,R
+equipment|EquipmentMaintenanceRecordController|PUT|/api/equipment/maintenance-records/{id}|修改保养任务并驱动合法的状态流转|EquipmentMaintenanceRecordSaveReqVO|CommonResult<Void>|updateEquipmentMaintenanceRecord|ADMIN,R
+equipment|EquipmentMaintenanceRecordController|DELETE|/api/equipment/maintenance-records/{id}|逻辑删除尚未开始的保养任务；已开始或进入终态的记录由 Service 拒绝删除||CommonResult<Void>|deleteEquipmentMaintenanceRecord|ADMIN,R
+equipment|EquipmentMaintenanceRecordController|GET|/api/equipment/maintenance-records/{id}|查询单条保养记录详情||CommonResult<EquipmentMaintenanceRecordRespVO>|getEquipmentMaintenanceRecord|ADMIN,R
+equipment|EquipmentMaintenanceRecordController|GET|/api/equipment/maintenance-records/page|按计划、设备、状态、结果和计划执行时间区间分页查询保养记录||CommonResult<PageResult<EquipmentMaintenanceRecordRespVO>>|getEquipmentMaintenanceRecordPage|ADMIN,R
+equipment|EquipmentManufacturerController|POST|/api/equipment/manufacturers|创建设备制造商，编码冲突由 Service 转换为统一业务异常|EquipmentManufacturerSaveReqVO|CommonResult<Long>|createEquipmentManufacturer|
+equipment|EquipmentManufacturerController|PUT|/api/equipment/manufacturers/{id}|修改指定制造商的基础资料、联系方式和启停状态|EquipmentManufacturerSaveReqVO|CommonResult<Void>|updateEquipmentManufacturer|
+equipment|EquipmentManufacturerController|DELETE|/api/equipment/manufacturers/{id}|逻辑删除设备制造商||CommonResult<Void>|deleteEquipmentManufacturer|
+equipment|EquipmentManufacturerController|GET|/api/equipment/manufacturers/{id}|按主键查询未逻辑删除的设备制造商详情||CommonResult<EquipmentManufacturerRespVO>|getEquipmentManufacturer|
+equipment|EquipmentManufacturerController|GET|/api/equipment/manufacturers/page|按编码或名称关键字及启停状态分页查询制造商||CommonResult<PageResult<EquipmentManufacturerRespVO>>|getEquipmentManufacturerPage|
+equipment|EquipmentRepairOrderController|POST|/api/equipment/repair-orders|创建处于初始上报阶段的设备报修任务|EquipmentRepairOrderSaveReqVO|CommonResult<Long>|createEquipmentRepairOrder|
+equipment|EquipmentRepairOrderController|PUT|/api/equipment/repair-orders/{id}|修改报修任务并由 Service 校验目标状态、维修人员和时间字段之间的业务关系|EquipmentRepairOrderSaveReqVO|CommonResult<Void>|updateEquipmentRepairOrder|
+equipment|EquipmentRepairOrderController|DELETE|/api/equipment/repair-orders/{id}|逻辑删除指定报修任务；可删除状态及设备状态恢复规则由 Service 控制||CommonResult<Void>|deleteEquipmentRepairOrder|
+equipment|EquipmentRepairOrderController|GET|/api/equipment/repair-orders/{id}|按主键查询设备报修任务的上报与维修处理详情||CommonResult<EquipmentRepairOrderRespVO>|getEquipmentRepairOrder|
+equipment|EquipmentRepairOrderController|GET|/api/equipment/repair-orders/page|按关键字、设备、故障原理、报修状态和报修时间区间分页查询任务||CommonResult<PageResult<EquipmentRepairOrderRespVO>>|getEquipmentRepairOrderPage|
+integration|ErpSyncController|POST|/api/integration/erp/tasks/sync|触发 ERP 生产任务单同步|ErpTaskSyncReqVO|CommonResult<ErpTaskSyncRespVO>|syncErpTasks|ADMIN,R
+integration|ErpSyncController|GET|/api/integration/erp/tasks/sync_logs|分页查询 ERP 任务同步日志||CommonResult<PageResult<IntegrationWriteLogRespVO>>|getErpTaskSyncLogs|ADMIN,R
+integration|ErpSyncController|POST|/api/integration/erp/crafts/sync|触发 ERP 工艺数据同步|ErpCraftSyncReqVO|CommonResult<ErpCraftSyncRespVO>|syncErpCrafts|ADMIN,R
+integration|ErpSyncController|PUT|/api/integration/erp/crafts/pending/{id}/confirm|确认待确认工艺数据，生成 MES 工艺路线草稿||CommonResult<Long>|confirmPendingCraft|ADMIN,R
+integration|ErpSyncController|GET|/api/integration/erp/crafts/pending|分页查询待确认、已确认、异常和已驳回工艺数据||CommonResult<PageResult<ErpCraftPendingRespVO>>|getPendingCraftPage|ADMIN,R
+integration|ErpSyncController|PUT|/api/integration/erp/crafts/pending/{id}/reject|驳回一条待确认工艺数据|ErpCraftRejectReqVO|CommonResult<Boolean>|rejectPendingCraft|ADMIN,R
+integration|IntegrationController|POST|/api/integration/units|新增或更新计量单位|UnitWriteReqVO|CommonResult<IntegrationWriteResultRespVO>|writeUnit|ADMIN,R
+integration|IntegrationController|POST|/api/integration/work_orders|幂等写入外部生产工单|ExternalWorkOrderWriteReqVO|CommonResult<IntegrationWriteResultRespVO>|writeWorkOrder|ADMIN,R
+integration|IntegrationController|POST|/api/integration/dispatch_orders|幂等写入外部生产任务单（派工单）|ExternalDispatchOrderWriteReqVO|CommonResult<IntegrationWriteResultRespVO>|writeDispatchOrder|ADMIN,R
+integration|IntegrationController|POST|/api/integration/device_counts|幂等写入设备累计计数，匹配失败时进入异常池|DeviceCountWriteReqVO|CommonResult<IntegrationWriteResultRespVO>|writeDeviceCount|ADMIN,R
+integration|IntegrationController|GET|/api/integration/device_counts/exceptions|分页查询设备计数异常池||CommonResult<PageResult<DeviceCountExceptionRespVO>>|getDeviceCountExceptionPage|ADMIN,R
+integration|IntegrationController|POST|/api/integration/equipment_bindings|保存设备报工绑定配置|EquipmentBindingSaveReqVO|CommonResult<Long>|saveEquipmentBinding|ADMIN,R
+integration|IntegrationController|POST|/api/integration/material_stocks/batch|批量同步 WMS/ERP 库存与在途快照|MaterialStockBatchReqVO|CommonResult<Integer>|syncMaterialStocks|ADMIN,R
+integration|IntegrationController|PUT|/api/integration/device_counts/exceptions/{id}/ignore|忽略一条待处理设备计数异常|DeviceExceptionActionReqVO|CommonResult<Boolean>|ignoreDeviceCountException|ADMIN,R
+integration|IntegrationController|PUT|/api/integration/device_counts/exceptions/{id}/retry|使用修正后的请求重新处理设备计数异常|DeviceCountWriteReqVO|CommonResult<IntegrationWriteResultRespVO>|retryDeviceCountException|ADMIN,R
+integration|IntegrationController|GET|/api/integration/completion_orders|分页读取已审核生产完工单，并逐条记录读取日志||CommonResult<PageResult<CompletionOrderRespVO>>|getCompletionOrderPage|ADMIN,R
+integration|IntegrationController|GET|/api/integration/completion_orders/read_logs|分页查询生产完工单读取日志||CommonResult<PageResult<CompletionReadLogRespVO>>|getCompletionReadLogPage|ADMIN,R
+integration|IntegrationController|GET|/api/integration/write_logs|分页查询外部接口写入结果||CommonResult<PageResult<IntegrationWriteLogRespVO>>|getWriteLogPage|ADMIN,R
+production|BomController|POST|/api/production/boms||BomSaveReqVO|CommonResult<Long>|createBom|ADMIN,R
+production|BomController|PUT|/api/production/boms/{id}||BomUpdateReqVO|CommonResult<Void>|updateBom|ADMIN,R
+production|BomController|DELETE|/api/production/boms/{id}|||CommonResult<Void>|deleteBom|ADMIN,R
+production|BomController|PUT|/api/production/boms/{id}/activate||BomActionReqVO|CommonResult<Void>|activateBom|ADMIN,R
+production|BomController|PUT|/api/production/boms/{id}/disable||BomActionReqVO|CommonResult<Void>|disableBom|ADMIN,R
+production|BomController|POST|/api/production/boms/{id}/new_version||BomNewVersionReqVO|CommonResult<Long>|createNewVersion|ADMIN,R
+production|BomController|GET|/api/production/boms/{id}|||CommonResult<BomRespVO>|getBom|ADMIN,R
+production|BomController|GET|/api/production/boms/page|||CommonResult<PageResult<BomRespVO>>|getBomPage|ADMIN,R
+production|DispatchOrderController|POST|/api/production/dispatch_orders|创建派工单|DispatchSaveReqVO|CommonResult<Long>|createDispatch|ADMIN,R
+production|DispatchOrderController|GET|/api/production/dispatch_orders/suggest|排产建议(只读)：按交期内工作日与产线班次剩余产能贪心填充||CommonResult<List<DispatchSuggestRespVO>>|suggestDispatch|ADMIN,R
+production|DispatchOrderController|GET|/api/production/dispatch_orders/page|分页查询派工单列表||CommonResult<PageResult<DispatchRespVO>>|getDispatchPage|
+production|DispatchOrderController|GET|/api/production/dispatch_orders/schedule|产线排程视图：产线在日期区间内的派工单(排除已取消)||CommonResult<List<DispatchRespVO>>|getLineSchedule|
+production|DispatchOrderController|GET|/api/production/dispatch_orders/{id}|查询派工单详情||CommonResult<DispatchRespVO>|getDispatch|
+production|DispatchOrderController|GET|/api/production/dispatch_orders/{id}/adjust_logs|查询派工单调整日志，最新在前||CommonResult<List<DispatchAdjustLogRespVO>>|getAdjustLogs|
+production|DispatchOrderController|PUT|/api/production/dispatch_orders/{id}|修改派工单：待审核/已审核直接改，已下发必填调整原因|DispatchSaveReqVO|CommonResult<Void>|updateDispatch|ADMIN,R
+production|DispatchOrderController|PUT|/api/production/dispatch_orders/{id}/audit|审核派工单：待审核 → 已审核||CommonResult<Void>|auditDispatch|ADMIN,R
+production|DispatchOrderController|PUT|/api/production/dispatch_orders/{id}/issue|下发派工单：已审核 → 已下发||CommonResult<Void>|issueDispatch|ADMIN,R
+production|DispatchOrderController|PUT|/api/production/dispatch_orders/{id}/cancel|取消派工单：待审核/已审核/已下发 → 已取消，回退工单已派数量，原因必填|WorkOrderReasonReqVO|CommonResult<Void>|cancelDispatch|ADMIN,R
+production|KitAnalysisController|POST|/api/production/kit_analysis/work_orders/{work_order_id}/analyze|执行(重新)齐套分析||CommonResult<Integer>|analyzeWorkOrder|ADMIN,R
+production|KitAnalysisController|GET|/api/production/kit_analysis/work_orders/{work_order_id}|查询工单最新齐套分析结果||CommonResult<List<KitAnalysisRespVO>>|getKitResult|
+production|KitAnalysisController|GET|/api/production/kit_analysis/shortage_board|欠料看板汇总||CommonResult<List<ShortageBoardRespVO>>|getShortageBoard|
+production|KitAnalysisController|GET|/api/production/kit_analysis/shortage_board/materials/{material_id}/work_orders|欠料看板下钻：某物料影响的工单明细||CommonResult<List<ShortageOrderRespVO>>|getShortageOrdersByMaterial|
+production|KitAnalysisController|POST|/api/production/kit_analysis/shortage_handles|新增欠料处理记录|ShortageHandleSaveReqVO|CommonResult<Long>|createShortageHandle|ADMIN,R
+production|KitAnalysisController|PUT|/api/production/kit_analysis/shortage_handles/{id}/resolve|标记欠料处理记录为已解决||CommonResult<Void>|resolveShortageHandle|ADMIN,R
+production|KitAnalysisController|GET|/api/production/kit_analysis/work_orders/{work_order_id}/shortage_handles|查询工单的欠料处理记录||CommonResult<List<ShortageHandleRespVO>>|getShortageHandles|
+production|MaterialController|POST|/api/production/materials||MaterialSaveReqVO|CommonResult<Long>|createMaterial|ADMIN,R
+production|MaterialController|PUT|/api/production/materials/{id}||MaterialUpdateReqVO|CommonResult<Void>|updateMaterial|ADMIN,R
+production|MaterialController|DELETE|/api/production/materials/{id}|||CommonResult<Void>|deleteMaterial|ADMIN,R
+production|MaterialController|PUT|/api/production/materials/{id}/status||ProductionStatusReqVO|CommonResult<Void>|updateMaterialStatus|ADMIN,R
+production|MaterialController|GET|/api/production/materials/{id}|||CommonResult<MaterialRespVO>|getMaterial|ADMIN,R
+production|MaterialController|GET|/api/production/materials/page|||CommonResult<PageResult<MaterialRespVO>>|getMaterialPage|ADMIN,R
+production|ProductController|POST|/api/production/products||ProductSaveReqVO|CommonResult<Long>|createProduct|ADMIN,R
+production|ProductController|PUT|/api/production/products/{id}||ProductUpdateReqVO|CommonResult<Void>|updateProduct|ADMIN,R
+production|ProductController|DELETE|/api/production/products/{id}|||CommonResult<Void>|deleteProduct|ADMIN,R
+production|ProductController|PUT|/api/production/products/{id}/status||ProductionStatusReqVO|CommonResult<Void>|updateProductStatus|ADMIN,R
+production|ProductController|GET|/api/production/products/{id}|||CommonResult<ProductRespVO>|getProduct|ADMIN,R
+production|ProductController|GET|/api/production/products/page|||CommonResult<PageResult<ProductRespVO>>|getProductPage|ADMIN,R
+production|ProductionLineController|POST|/api/production/production_lines|创建产线|ProductionLineSaveReqVO|CommonResult<Long>|createProductionLine|ADMIN,R
+production|ProductionLineController|PUT|/api/production/production_lines/{id}|修改产线|ProductionLineUpdateReqVO|CommonResult<Void>|updateProductionLine|ADMIN,R
+production|ProductionLineController|DELETE|/api/production/production_lines/{id}|删除无引用产线||CommonResult<Void>|deleteProductionLine|ADMIN,R
+production|ProductionLineController|PUT|/api/production/production_lines/{id}/status|启用或停用产线|ProductionStatusReqVO|CommonResult<Void>|updateProductionLineStatus|ADMIN,R
+production|ProductionLineController|GET|/api/production/production_lines/{id}|查询产线详情||CommonResult<ProductionLineRespVO>|getProductionLine|ADMIN,R
+production|ProductionLineController|GET|/api/production/production_lines/page|分页查询产线||CommonResult<PageResult<ProductionLineRespVO>>|getProductionLinePage|ADMIN,R
+production|WorkOrderController|POST|/api/production/work_orders|创建生产工单|WorkOrderSaveReqVO|CommonResult<Long>|createWorkOrder|ADMIN,R
+production|WorkOrderController|PUT|/api/production/work_orders/{id}|修改生产工单计划信息，仅"已创建"状态允许修改|WorkOrderSaveReqVO|CommonResult<Void>|updateWorkOrder|ADMIN,R
+production|WorkOrderController|DELETE|/api/production/work_orders/{id}|删除生产工单(逻辑删除)，仅"已创建"状态允许删除||CommonResult<Void>|deleteWorkOrder|ADMIN,R
+production|WorkOrderController|PUT|/api/production/work_orders/{id}/release|下达生产工单：已创建 → 已下达，并按 BOM 生成工单物料需求||CommonResult<Void>|releaseWorkOrder|ADMIN,R
+production|WorkOrderController|PUT|/api/production/work_orders/{id}/pause|暂停生产工单：已下达/生产中 → 暂停，原因必填|WorkOrderReasonReqVO|CommonResult<Void>|pauseWorkOrder|ADMIN,R
+production|WorkOrderController|PUT|/api/production/work_orders/{id}/resume|恢复生产工单：暂停 → 暂停前状态||CommonResult<Void>|resumeWorkOrder|ADMIN,R
+production|WorkOrderController|PUT|/api/production/work_orders/{id}/finish|完工生产工单：已下达/生产中 → 已完工||CommonResult<Void>|finishWorkOrder|ADMIN,R
+production|WorkOrderController|PUT|/api/production/work_orders/{id}/close|关闭生产工单：已完工 → 已关闭||CommonResult<Void>|closeWorkOrder|ADMIN,R
+production|WorkOrderController|PUT|/api/production/work_orders/{id}/cancel|作废生产工单：已创建/已下达 → 已作废，原因必填|WorkOrderReasonReqVO|CommonResult<Void>|cancelWorkOrder|ADMIN,R
+production|WorkOrderController|GET|/api/production/work_orders/{id}/materials|查询工单物料需求明细||CommonResult<List<WorkOrderMaterialRespVO>>|getWorkOrderMaterials|
+production|WorkOrderController|GET|/api/production/work_orders/{id}/status_logs|查询工单状态日志，最新在前||CommonResult<List<WorkOrderStatusLogRespVO>>|getWorkOrderStatusLogs|
+production|WorkOrderController|GET|/api/production/work_orders/{id}|查询工单详情(带 Redis 缓存)||CommonResult<WorkOrderRespVO>|getWorkOrder|
+production|WorkOrderController|GET|/api/production/work_orders/progress|按工单主键集合批量查询进度||CommonResult<List<WorkOrderProgressRespVO>>|getWorkOrderProgress|
+production|WorkOrderController|GET|/api/production/work_orders/page|分页查询工单列表||CommonResult<PageResult<WorkOrderRespVO>>|getWorkOrderPage|
+production|WorkshopController|POST|/api/production/workshops|创建车间|WorkshopSaveReqVO|CommonResult<Long>|createWorkshop|ADMIN,R
+production|WorkshopController|PUT|/api/production/workshops/{id}|修改车间|WorkshopUpdateReqVO|CommonResult<Void>|updateWorkshop|ADMIN,R
+production|WorkshopController|DELETE|/api/production/workshops/{id}|删除无引用车间||CommonResult<Void>|deleteWorkshop|ADMIN,R
+production|WorkshopController|PUT|/api/production/workshops/{id}/status|启用或停用车间|ProductionStatusReqVO|CommonResult<Void>|updateWorkshopStatus|ADMIN,R
+production|WorkshopController|GET|/api/production/workshops/{id}|查询车间详情||CommonResult<WorkshopRespVO>|getWorkshop|ADMIN,R
+production|WorkshopController|GET|/api/production/workshops/page|分页查询车间||CommonResult<PageResult<WorkshopRespVO>>|getWorkshopPage|ADMIN,R
+quality|QualityInspectionCategoryController|POST|/api/quality/inspection-categories|创建检验分类基础资料，并返回新分类主键|QualityInspectionCategorySaveReqVO|CommonResult<Long>|create|ADMIN,INSPECTOR
+quality|QualityInspectionCategoryController|PUT|/api/quality/inspection-categories/{id}|修改指定检验分类；分类主键必须为正整数，编码不得使用系统保留前缀|QualityInspectionCategorySaveReqVO|CommonResult<Void>|update|ADMIN,INSPECTOR
+quality|QualityInspectionCategoryController|DELETE|/api/quality/inspection-categories/{id}|删除指定检验分类；存在检验项目引用时由服务层阻止删除||CommonResult<Void>|delete|ADMIN,INSPECTOR
+quality|QualityInspectionCategoryController|GET|/api/quality/inspection-categories/{id}|按正整数主键查询检验分类及其启用状态||CommonResult<QualityInspectionCategoryRespVO>|get|ADMIN,INSPECTOR,PMC,WORKSHOP_MANAGER,TEAM_LEADER
+quality|QualityInspectionCategoryController|GET|/api/quality/inspection-categories/page|按编码或名称关键字及启用状态分页筛选检验分类||CommonResult<PageResult<QualityInspectionCategoryRespVO>>|page|ADMIN,INSPECTOR,PMC,WORKSHOP_MANAGER,TEAM_LEADER
+quality|QualityInspectionItemController|POST|/api/quality/inspection-items|创建检验项目基础资料，并返回新项目主键|QualityInspectionItemSaveReqVO|CommonResult<Long>|create|ADMIN,INSPECTOR
+quality|QualityInspectionItemController|PUT|/api/quality/inspection-items/{id}|修改指定检验项目；项目主键必须为正整数，关联分类及判定配置由请求校验|QualityInspectionItemSaveReqVO|CommonResult<Void>|update|ADMIN,INSPECTOR
+quality|QualityInspectionItemController|DELETE|/api/quality/inspection-items/{id}|删除指定检验项目；被方案引用等不可删除情形由服务层进行业务校验||CommonResult<Void>|delete|ADMIN,INSPECTOR
+quality|QualityInspectionItemController|GET|/api/quality/inspection-items/{id}|按正整数主键查询检验项目及其分类、判定规则和启用状态||CommonResult<QualityInspectionItemRespVO>|get|ADMIN,INSPECTOR,PMC,WORKSHOP_MANAGER,TEAM_LEADER
+quality|QualityInspectionItemController|GET|/api/quality/inspection-items/page|按关键字、分类、值类型、必检标记和启用状态分页筛选检验项目||CommonResult<PageResult<QualityInspectionItemRespVO>>|page|ADMIN,INSPECTOR,PMC,WORKSHOP_MANAGER,TEAM_LEADER
+quality|QualityInspectionPlanController|POST|/api/quality/inspection-plans|创建包含检验项目快照的方案草稿，并返回新方案主键|QualityInspectionPlanSaveReqVO|CommonResult<Long>|create|ADMIN,INSPECTOR
+quality|QualityInspectionPlanController|PUT|/api/quality/inspection-plans/{id}|修改指定的草稿方案；方案主键必须为正整数，生效或停用版本不可直接改写|QualityInspectionPlanSaveReqVO|CommonResult<Void>|update|ADMIN,INSPECTOR
+quality|QualityInspectionPlanController|DELETE|/api/quality/inspection-plans/{id}|删除指定的草稿方案；已进入后续生命周期的版本由服务层拒绝删除||CommonResult<Void>|delete|ADMIN,INSPECTOR
+quality|QualityInspectionPlanController|PUT|/api/quality/inspection-plans/{id}/audit|审核草稿并使其生效，同时固化版本、默认方案及计划生效日期等规则||CommonResult<Void>|audit|ADMIN,INSPECTOR
+quality|QualityInspectionPlanController|PUT|/api/quality/inspection-plans/{id}/disable|停用指定的生效方案，使其不再用于后续检验单建单||CommonResult<Void>|disable|ADMIN,INSPECTOR
+quality|QualityInspectionPlanController|POST|/api/quality/inspection-plans/{id}/versions|从指定历史版本复制内容并创建下一版本草稿，返回新版本主键||CommonResult<Long>|createNewVersion|ADMIN,INSPECTOR
+quality|QualityInspectionPlanController|GET|/api/quality/inspection-plans/{id}|按正整数主键查询方案基本信息及其检验项目明细||CommonResult<QualityInspectionPlanRespVO>|get|ADMIN,INSPECTOR,PMC,WORKSHOP_MANAGER,TEAM_LEADER
+quality|QualityInspectionPlanController|GET|/api/quality/inspection-plans/page|按关键字、适用范围、检验类型和方案状态分页筛选方案||CommonResult<PageResult<QualityInspectionPlanRespVO>>|page|ADMIN,INSPECTOR,PMC,WORKSHOP_MANAGER,TEAM_LEADER
+quality|QualityInspectionRecordController|POST|/api/quality/inspection-records|按指定检验类型创建草稿检验单并返回主键|QualityInspectionRecordCreateReqVO|CommonResult<Long>|create|ADMIN,INSPECTOR
+quality|QualityInspectionRecordController|PUT|/api/quality/inspection-records/{id}/results|批量保存指定草稿检验单的项目实测值和逐项判定，检验单主键必须为正整数|QualityInspectionResultsSaveReqVO|CommonResult<Void>|saveResults|ADMIN,INSPECTOR
+quality|QualityInspectionRecordController|PUT|/api/quality/inspection-records/{id}/submit|提交指定草稿检验单的最终结论；提交后记录进入 SUBMITTED 状态，不再作为草稿编辑|QualityInspectionRecordSubmitReqVO|CommonResult<Void>|submit|ADMIN,INSPECTOR
+quality|QualityInspectionRecordController|GET|/api/quality/inspection-records/{id}|按正整数主键查询检验单、方案快照信息及全部项目结果||CommonResult<QualityInspectionRecordRespVO>|get|ADMIN,INSPECTOR,PMC,WORKSHOP_MANAGER,TEAM_LEADER
+quality|QualityInspectionRecordController|GET|/api/quality/inspection-records/page|按检验类型、单据状态、结论及生产来源条件分页筛选检验单||CommonResult<PageResult<QualityInspectionRecordRespVO>>|page|ADMIN,INSPECTOR,PMC,WORKSHOP_MANAGER,TEAM_LEADER
+report|DefectQueryController|GET|/api/report/defects/page|不良来源明细和综合聚合接口||CommonResult<PageResult<DefectReportRespVO.Detail>>|page|
+report|DefectQueryController|GET|/api/report/defects/summary|||CommonResult<DefectReportRespVO.Summary>|summary|
+report|DefectQueryController|GET|/api/report/defects/export|||ResponseEntity<byte[]>|export|ADMIN,R
+report|KanbanController|GET|/api/report/kanban/lines/{lineId}|电子看板快照接口||CommonResult<?>|line|
+report|KanbanController|GET|/api/report/kanban/workshops/{workshopId}|电子看板快照接口||CommonResult<?>|workshop|
+report|KanbanController|GET|/api/report/kanban/central|||CommonResult<?>|central|
+report|MiniAppDashboardController|GET|/api/report/mini_app/realtime_dashboard|微信小程序只读聚合接口||CommonResult<MiniAppRealtimeDashboardRespVO>|realtime|
+report|MiniAppDashboardController|GET|/api/report/mini_app/production_analysis|||CommonResult<ProductionReportRespVO.Summary>|production|
+report|MiniAppDashboardController|GET|/api/report/mini_app/product_trace|||CommonResult<ProductTraceRespVO>|trace|
+report|ProductionOutputReportController|GET|/api/report/production_outputs/summary|查询指定时间范围内的生产汇总数据||CommonResult<ProductionReportRespVO.Summary>|summary|
+report|ProductionOutputReportController|GET|/api/report/production_outputs/details|分页查询生产明细数据，供报表明细表格展示||CommonResult<PageResult<ProductionReportRespVO.Detail>>|details|
+report|ProductionOutputReportController|GET|/api/report/production_outputs/export|导出当前查询条件对应的生产报表文件||ResponseEntity<byte[]>|export|ADMIN,R
+report|RealtimeProductionController|GET|/api/report/realtime_production/overview|实时生产信息接口||CommonResult<RealtimeProductionRespVO.Overview>|overview|
+report|RealtimeProductionController|GET|/api/report/realtime_production/tasks|||CommonResult<List<RealtimeProductionRespVO.Task>>|tasks|
+report|TraceController|GET|/api/report/traces/products|产品批次和条码追溯接口||CommonResult<ProductTraceRespVO>|products|
+report|TraceController|GET|/api/report/traces/barcodes/{barcodeValue}|||CommonResult<ProductTraceRespVO>|barcode|
+report|WorkshopPeriodReportController|GET|/api/report/workshop_periods/summary|车间时段报表接口，复用产量报表查询口径和权限条件||CommonResult<ProductionReportRespVO.Summary>|summary|
+report|WorkshopPeriodReportController|GET|/api/report/workshop_periods/details|||CommonResult<PageResult<ProductionReportRespVO.Detail>>|details|
+report|WorkshopPeriodReportController|GET|/api/report/workshop_periods/export|||ResponseEntity<byte[]>|export|ADMIN,R
+scene|SceneCompletionOrderController|POST|/api/scene/completion_orders/create_from_task|生产完工 Controller|SceneCompletionCreateReqVO|CommonResult<Long>|create|ADMIN,R
+scene|SceneCompletionOrderController|PUT|/api/scene/completion_orders/{id}||SceneCompletionSaveReqVO|CommonResult<Void>|update|ADMIN,R
+scene|SceneCompletionOrderController|PUT|/api/scene/completion_orders/{id}/submit|||CommonResult<Void>|submit|ADMIN,R
+scene|SceneCompletionOrderController|PUT|/api/scene/completion_orders/{id}/audit||SceneCompletionAuditReqVO|CommonResult<Void>|audit|ADMIN,R
+scene|SceneCompletionOrderController|POST|/api/scene/completion_orders/{id}/sync|||CommonResult<Void>|sync|ADMIN,R
+scene|SceneDispatchOrderController|POST|/api/scene/dispatch_orders/generate|工序派工 Controller|SceneDispatchGenerateReqVO|CommonResult<Long>|generate|ADMIN,R
+scene|SceneDispatchOrderController|PUT|/api/scene/dispatch_orders/{id}/confirm|||CommonResult<Void>|confirm|ADMIN,R
+scene|SceneDispatchOrderController|PUT|/api/scene/dispatch_orders/{id}/cancel|||CommonResult<Void>|cancel|ADMIN,R
+scene|SceneDispatchOrderController|GET|/api/scene/dispatch_orders/{id}|||CommonResult<SceneDispatchOrderRespVO>|get|
+scene|SceneDispatchOrderController|GET|/api/scene/dispatch_orders/page|||CommonResult<PageResult<SceneDispatchOrderRespVO>>|page|
+scene|SceneDispatchOrderController|GET|/api/scene/dispatch_orders/{id}/operations|||CommonResult<List<SceneDispatchDetailRespVO>>|operations|
+scene|SceneOperationJobController|GET|/api/scene/operation_jobs/page|工序作业 Controller||CommonResult<PageResult<SceneDispatchDetailRespVO>>|page|
+scene|SceneOperationJobController|GET|/api/scene/operation_jobs/my|||CommonResult<List<SceneDispatchDetailRespVO>>|my|
+scene|SceneOperationJobController|GET|/api/scene/operation_jobs/{id}|||CommonResult<SceneDispatchDetailRespVO>|get|
+scene|SceneOperationJobController|POST|/api/scene/operation_jobs/{id}/scan||SceneOperationScanReqVO|CommonResult<Void>|scan|ADMIN,R
+scene|SceneOperationJobController|PUT|/api/scene/operation_jobs/{id}/start|||CommonResult<Void>|start|ADMIN,R
+scene|SceneOperationJobController|PUT|/api/scene/operation_jobs/{id}/pause||SceneTaskReasonReqVO|CommonResult<Void>|pause|ADMIN,R
+scene|SceneOperationJobController|PUT|/api/scene/operation_jobs/{id}/finish|||CommonResult<Void>|finish|ADMIN,R
+scene|SceneProductionParameterController|POST|/api/scene/production_parameters|生产参数 Controller|SceneProductionParameterSaveReqVO|CommonResult<Long>|create|ADMIN,R
+scene|SceneProductionParameterController|PUT|/api/scene/production_parameters/{id}||SceneProductionParameterSaveReqVO|CommonResult<Void>|update|ADMIN,R
+scene|SceneProductionParameterController|PUT|/api/scene/production_parameters/{id}/enable||SceneParameterChangeReqVO|CommonResult<Void>|enable|ADMIN,R
+scene|SceneProductionParameterController|PUT|/api/scene/production_parameters/{id}/disable||SceneParameterChangeReqVO|CommonResult<Void>|disable|ADMIN,R
+scene|SceneProductionParameterController|GET|/api/scene/production_parameters/{id}|||CommonResult<SceneProductionParameterRespVO>|get|
+scene|SceneProductionParameterController|GET|/api/scene/production_parameters/page|||CommonResult<PageResult<SceneProductionParameterRespVO>>|page|
+scene|SceneProductionParameterController|GET|/api/scene/production_parameters/effective|||CommonResult<SceneProductionParameterRespVO>|effective|
+scene|SceneProductionParameterController|GET|/api/scene/production_parameters/{id}/change_logs|||CommonResult<List<SceneParameterChangeLogRespVO>>|logs|
+scene|SceneProductionTaskController|POST|/api/scene/production_tasks|生产任务 Controller|SceneProductionTaskSaveReqVO|CommonResult<Long>|create|ADMIN,R
+scene|SceneProductionTaskController|PUT|/api/scene/production_tasks/{id}||SceneProductionTaskSaveReqVO|CommonResult<Void>|update|ADMIN,R
+scene|SceneProductionTaskController|PUT|/api/scene/production_tasks/{id}/audit|||CommonResult<Void>|audit|ADMIN,R
+scene|SceneProductionTaskController|PUT|/api/scene/production_tasks/{id}/release|||CommonResult<Void>|release|ADMIN,R
+scene|SceneProductionTaskController|PUT|/api/scene/production_tasks/{id}/start|||CommonResult<Void>|start|ADMIN,R
+scene|SceneProductionTaskController|PUT|/api/scene/production_tasks/{id}/pause||SceneTaskReasonReqVO|CommonResult<Void>|pause|ADMIN,R
+scene|SceneProductionTaskController|PUT|/api/scene/production_tasks/{id}/resume|||CommonResult<Void>|resume|ADMIN,R
+scene|SceneProductionTaskController|PUT|/api/scene/production_tasks/{id}/close||SceneTaskReasonReqVO|CommonResult<Void>|close|ADMIN,R
+scene|SceneProductionTaskController|GET|/api/scene/production_tasks/{id}|||CommonResult<SceneProductionTaskRespVO>|get|
+scene|SceneProductionTaskController|GET|/api/scene/production_tasks/page|||CommonResult<PageResult<SceneProductionTaskRespVO>>|page|
+scene|SceneProductionTaskController|GET|/api/scene/production_tasks/{id}/progress|||CommonResult<SceneTaskProgressRespVO>|progress|
+scene|SceneProductStatusController|GET|/api/scene/product_statuses/by_batch/{batchCode}|产品生产状态 Controller||CommonResult<SceneProductStatusRespVO>|byBatch|
+scene|SceneProductStatusController|GET|/api/scene/product_statuses/page|||CommonResult<PageResult<SceneProductStatusRespVO>>|page|
+scene|SceneProductStatusController|GET|/api/scene/product_statuses/{id}/histories|||CommonResult<List<SceneStatusHistoryRespVO>>|histories|
+scene|SceneProductStatusController|GET|/api/scene/product_statuses/{id}/operation_histories|||CommonResult<List<SceneProcessHistoryRespVO>>|operationHistories|
+scene|SceneRepairWorkOrderController|POST|/api/scene/repair_work_orders|返修工单接口|SceneRepairCreateReqVO|CommonResult<?>|create|
+scene|SceneRepairWorkOrderController|PUT|/api/scene/repair_work_orders/{id}/assign|返修工单接口||CommonResult<?>|assign|
+scene|SceneRepairWorkOrderController|PUT|/api/scene/repair_work_orders/{id}/start|||CommonResult<?>|start|
+scene|SceneRepairWorkOrderController|POST|/api/scene/repair_work_orders/{id}/records||SceneRepairRecordCreateReqVO|CommonResult<?>|record|
+scene|SceneRepairWorkOrderController|POST|/api/scene/repair_work_orders/{id}/recheck||SceneRepairRecheckReqVO|CommonResult<?>|recheck|
+scene|SceneRepairWorkOrderController|PUT|/api/scene/repair_work_orders/{id}/close|||CommonResult<?>|close|
+scene|SceneRepairWorkOrderController|GET|/api/scene/repair_work_orders/{id}|||CommonResult<?>|get|
+scene|SceneWorkReportController|POST|/api/scene/work_reports/submit|生产报工 Controller|SceneWorkReportSubmitReqVO|CommonResult<Long>|submit|ADMIN,R
+scene|SceneWorkReportController|POST|/api/scene/work_reports/device_count||SceneWorkReportSubmitReqVO|CommonResult<Long>|device|ADMIN,R
+scene|SceneWorkReportController|PUT|/api/scene/work_reports/{id}/reverse||SceneWorkReportReverseReqVO|CommonResult<Long>|reverse|ADMIN,R
+system|AuthController|POST|/api/system/auth/login|工号 + 密码登录|AuthLoginReqVO|CommonResult<AuthLoginRespVO>|login|
+system|AuthController|POST|/api/system/auth/logout|登出，删除当前会话，幂等||CommonResult<Void>|logout|
+system|AuthController|GET|/api/system/auth/profile|查询当前登录用户信息||CommonResult<AuthProfileRespVO>|getProfile|
+system|AuthController|PUT|/api/system/auth/password|修改本人密码，成功后当前会话失效，需重新登录|AuthPasswordReqVO|CommonResult<Void>|changePassword|
+system|MiniAppAuthController|POST|/api/system/mini_app/auth/login|微信临时 code 登录|MiniAppLoginReqVO|CommonResult<MiniAppLoginRespVO>|login|
+system|MiniAppAuthController|POST|/api/system/mini_app/auth/bind|首次绑定 MES 工号|MiniAppBindReqVO|CommonResult<MiniAppLoginRespVO>|bind|
+system|MiniAppAuthController|DELETE|/api/system/mini_app/auth/unbind|解除当前微信身份绑定||CommonResult<Void>|unbind|
+system|RoleController|GET|/api/system/roles|查询启用角色列表，用户管理表单下拉使用，仅管理员可见||CommonResult<List<RoleRespVO>>|getEnabledRoles|
+system|RoleController|GET|/api/system/roles/{id}/users|按角色反查启用用户(安灯按角色匹配处理人等场景)，登录即可访问||CommonResult<List<RoleUserRespVO>>|getRoleUsers|
+system|UserController|POST|/api/system/users|新增用户|UserSaveReqVO|CommonResult<Long>|createUser|
+system|UserController|PUT|/api/system/users/{id}|修改用户基础信息与角色|UserSaveReqVO|CommonResult<Void>|updateUser|
+system|UserController|DELETE|/api/system/users/{id}|删除用户(逻辑删除)，不能删除当前登录账号||CommonResult<Void>|deleteUser|
+system|UserController|PUT|/api/system/users/{id}/status|启用/停用用户，停用即强制下线|UserStatusReqVO|CommonResult<Void>|updateUserStatus|
+system|UserController|PUT|/api/system/users/{id}/password/reset|重置用户密码，重置后该用户强制下线|UserPasswordResetReqVO|CommonResult<Void>|resetPassword|
+system|UserController|GET|/api/system/users/{id}|查询用户详情(含角色)||CommonResult<UserRespVO>|getUser|
+system|UserController|GET|/api/system/users/page|分页查询用户列表||CommonResult<PageResult<UserRespVO>>|getUserPage|
+wage|PieceRateRuleController|POST|/api/wage/rules|创建计件规则|PieceRateRuleSaveReqVO|CommonResult<Long>|createRule|ADMIN,R
+wage|PieceRateRuleController|PUT|/api/wage/rules/{id}|修改计件规则|PieceRateRuleUpdateReqVO|CommonResult<Void>|updateRule|ADMIN,R
+wage|PieceRateRuleController|DELETE|/api/wage/rules/{id}|删除计件规则||CommonResult<Void>|deleteRule|ADMIN,R
+wage|PieceRateRuleController|PUT|/api/wage/rules/{id}/status|启用或停用计件规则|PieceRateRuleStatusReqVO|CommonResult<Void>|updateRuleStatus|ADMIN,R
+wage|PieceRateRuleController|GET|/api/wage/rules/{id}|查询计件规则详情||CommonResult<PieceRateRuleRespVO>|getRule|ADMIN,R
+wage|PieceRateRuleController|GET|/api/wage/rules/page|分页查询计件规则||CommonResult<PageResult<PieceRateRuleRespVO>>|getRulePage|ADMIN,R
+wage|PieceRateRuleController|GET|/api/wage/rules/{id}/change_logs|分页查询计件规则变更日志||CommonResult<PageResult<WageRuleChangeLogRespVO>>|getRuleChangeLogPage|ADMIN,R
+wage|WageSettlementController|POST|/api/wage/settlements/calculate|计算新工资结算批次|WageSettlementCalculateReqVO|CommonResult<Long>|calculateSettlement|ADMIN,R
+wage|WageSettlementController|POST|/api/wage/settlements/{id}/recalculate|按原范围重新计算结算|WageSettlementVersionReqVO|CommonResult<Void>|recalculateSettlement|ADMIN,R
+wage|WageSettlementController|PUT|/api/wage/settlements/{id}/submit|提交结算审核|WageSettlementActionReqVO|CommonResult<Void>|submitSettlement|ADMIN,R
+wage|WageSettlementController|PUT|/api/wage/settlements/{id}/approve|审核通过结算|WageSettlementActionReqVO|CommonResult<Void>|approveSettlement|ADMIN,R
+wage|WageSettlementController|PUT|/api/wage/settlements/{id}/reject|驳回结算|WageSettlementActionReqVO|CommonResult<Void>|rejectSettlement|ADMIN,R
+wage|WageSettlementController|PUT|/api/wage/settlements/{id}/details/{detailId}/adjust|调整草稿结算明细金额|WageSettlementAdjustReqVO|CommonResult<Void>|adjustDetail|ADMIN,R
+wage|WageSettlementController|GET|/api/wage/settlements/{id}|查询结算批次详情||CommonResult<WageSettlementRespVO>|getSettlement|ADMIN,R
+wage|WageSettlementController|GET|/api/wage/settlements/page|分页查询结算批次||CommonResult<PageResult<WageSettlementRespVO>>|getSettlementPage|ADMIN,R
+wage|WageSettlementController|GET|/api/wage/settlements/{id}/details|分页查询当前有效结算明细||CommonResult<PageResult<WageSettlementDetailRespVO>>|getDetailPage|ADMIN,R
+wage|WageSettlementController|GET|/api/wage/settlements/{id}/audit_logs|分页查询结算审计日志||CommonResult<PageResult<WageSettlementAuditLogRespVO>>|getAuditLogPage|ADMIN,R
+wage|WageSettlementController|GET|/api/wage/settlements/summaries/employees|按员工汇总已审核工资||CommonResult<List<EmployeeWageSummaryRespVO>>|summarizeEmployees|ADMIN,R
+wage|WageSettlementController|GET|/api/wage/settlements/summaries/processes|按工序汇总已审核工资||CommonResult<List<ProcessWageSummaryRespVO>>|summarizeProcesses|ADMIN,R
+wage|WageWorkRecordController|POST|/api/wage/work_records/import|幂等导入已审核报工快照|WageWorkRecordImportReqVO|CommonResult<WageWorkRecordImportRespVO>|importRecords|ADMIN,R
+wage|WageWorkRecordController|GET|/api/wage/work_records/page|分页查询计件报工快照||CommonResult<PageResult<WageWorkRecordRespVO>>|getRecordPage|ADMIN,R
