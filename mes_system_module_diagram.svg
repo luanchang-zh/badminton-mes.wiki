@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1970" height="670" viewBox="0 0 1970 670">
+  <defs>
+    <style>
+      .diagram-line {
+        fill: none;
+        stroke: #222222;
+        stroke-width: 2.2;
+        shape-rendering: geometricPrecision;
+      }
+      .diagram-box {
+        fill: #FFFFFF;
+        stroke: #222222;
+        stroke-width: 2.2;
+      }
+      .title-text {
+        font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+        font-size: 28px;
+        font-weight: 700;
+        fill: #111111;
+      }
+      .branch-text {
+        font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+        font-size: 18px;
+        font-weight: 700;
+        fill: #111111;
+      }
+      .leaf-text {
+        font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+        font-size: 26px;
+        font-weight: 700;
+        fill: #111111;
+      }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="1970" height="670" fill="#FFFFFF"/>
+
+  <rect class="diagram-box" x="775.0" y="38.0" width="420.0" height="88.0"/>
+  <text class="title-text" x="985.0" y="82.0" text-anchor="middle" dominant-baseline="middle">羽毛球 MES 系统</text>
+  <line class="diagram-line" x1="985.0" y1="126.0" x2="985.0" y2="168.0"/>
+  <line class="diagram-line" x1="474.0" y1="168.0" x2="1496.0" y2="168.0"/>
+  <line class="diagram-line" x1="474.0" y1="168.0" x2="474.0" y2="182.0"/>
+  <line class="diagram-line" x1="1496.0" y1="168.0" x2="1496.0" y2="182.0"/>
+  <rect class="diagram-box" x="386.0" y="182.0" width="176.0" height="64.0"/>
+  <text class="branch-text" x="474.0" y="214.0" text-anchor="middle" dominant-baseline="middle">现场端</text>
+  <rect class="diagram-box" x="48.0" y="332.0" width="82.0" height="282.0"/>
+  <text class="leaf-text" x="89.0" y="419.0" text-anchor="middle" dominant-baseline="middle">
+    <tspan x="89.0" dy="0">条</tspan>
+    <tspan x="89.0" dy="36">码</tspan>
+    <tspan x="89.0" dy="36">应</tspan>
+    <tspan x="89.0" dy="36">用</tspan>
+  </text>
+  <rect class="diagram-box" x="158.0" y="332.0" width="82.0" height="282.0"/>
+  <text class="leaf-text" x="199.0" y="419.0" text-anchor="middle" dominant-baseline="middle">
+    <tspan x="199.0" dy="0">生</tspan>
+    <tspan x="199.0" dy="36">产</tspan>
+    <tspan x="199.0" dy="36">任</tspan>
+    <tspan x="199.0" dy="36">务</tspan>
+  </text>
+  <rect class="diagram-box" x="268.0" y="332.0" width="82.0" height="282.0"/>
+  <text class="leaf-text" x="309.0" y="419.0" text-anchor="middle" dominant-baseline="middle">
+    <tspan x="309.0" dy="0">工</tspan>
+    <tspan x="309.0" dy="36">序</tspan>
+    <tspan x="309.0" dy="36">派</tspan>
+    <tspan x="309.0" dy="36">工</tspan>
+  </text>
+  <rect class="diagram-box" x="378.0" y="332.0" width="82.0" height="282.0"/>
+  <text class="leaf-text" x="419.0" y="419.0" text-anchor="middle" dominant-baseline="middle">
+    <tspan x="419.0" dy="0">生</tspan>
+    <tspan x="419.0" dy="36">产</tspan>
+    <tspan x="419.0" dy="36">报</tspan>
+    <tspan x="419.0" dy="36">工</tspan>
+  </text>
+  <rect class="diagram-box" x="488.0" y="332.0" width="82.0" height="282.0"/>
+  <text class="leaf-text" x="529.0" y="419.0" text-anchor="middle" dominant-baseline="middle">
+    <tspan x="529.0" dy="0">质</tspan>
+    <tspan x="529.0" dy="36">量</tspan>
+    <tspan x="529.0" dy="36">检</tspan>
+    <tspan x="529.0" dy="36">验</tspan>
+  </text>
+  <rect class="diagram-box" x="598.0" y="332.0" width="82.0" height="282.0"/>
+  <text class="leaf-text" x="639.0" y="419.0" text-anchor="middle" dominant-baseline="middle">
+    <tspan x="639.0" dy="0">异</tspan>
+    <tspan x="639.0" dy="36">常</tspan>
+    <tspan x="639.0" dy="36">安</tspan>
+    <tspan x="639.0" dy="36">灯</tspan>
+  </text>
+  <rect class="diagram-box" x="708.0" y="332.0" width="82.0" height="282.0"/>
+  <text class="leaf-text" x="749.0" y="419.0" text-anchor="middle" dominant-baseline="middle">
+    <tspan x="749.0" dy="0">设</tspan>
+    <tspan x="749.0" dy="36">备</tspan>
+    <tspan x="749.0" dy="36">采</tspan>
+    <tspan x="749.0" dy="36">集</tspan>
+  </text>
+  <rect class="diagram-box" x="818.0" y="332.0" width="82.0" height="282.0"/>
+  <text class="leaf-text" x="859.0" y="401.0" text-anchor="middle" dominant-baseline="middle">
+    <tspan x="859.0" dy="0">微</tspan>
+    <tspan x="859.0" dy="36">信</tspan>
+    <tspan x="859.0" dy="36">小</tspan>
+    <tspan x="859.0" dy="36">程</tspan>
+    <tspan x="859.0" dy="36">序</tspan>
+  </text>
+  <line class="diagram-line" x1="474.0" y1="246.0" x2="474.0" y2="282.0"/>
+  <line class="diagram-line" x1="89.0" y1="282.0" x2="859.0" y2="282.0"/>
+  <line class="diagram-line" x1="89.0" y1="282.0" x2="89.0" y2="332.0"/>
+  <line class="diagram-line" x1="199.0" y1="282.0" x2="199.0" y2="332.0"/>
+  <line class="diagram-line" x1="309.0" y1="282.0" x2="309.0" y2="332.0"/>
+  <line class="diagram-line" x1="419.0" y1="282.0" x2="419.0" y2="332.0"/>
+  <line class="diagram-line" x1="529.0" y1="282.0" x2="529.0" y2="332.0"/>
+  <line class="diagram-line" x1="639.0" y1="282.0" x2="639.0" y2="332.0"/>
+  <line class="diagram-line" x1="749.0" y1="282.0" x2="749.0" y2="332.0"/>
+  <line class="diagram-line" x1="859.0" y1="282.0" x2="859.0" y2="332.0"/>
+  <rect class="diagram-box" x="1408.0" y="182.0" width="176.0" height="64.0"/>
+  <text class="branch-text" x="1496.0" y="214.0" text-anchor="middle" dominant-baseline="middle">管理端</text>
+  <rect class="diagram-box" x="1070.0" y="332.0" width="82.0" height="282.0"/>
+  <text class="leaf-text" x="1111.0" y="419.0" text-anchor="middle" dominant-baseline="middle">
+    <tspan x="1111.0" dy="0">生</tspan>
+    <tspan x="1111.0" dy="36">产</tspan>
+    <tspan x="1111.0" dy="36">订</tspan>
+    <tspan x="1111.0" dy="36">单</tspan>
+  </text>
+  <rect class="diagram-box" x="1180.0" y="332.0" width="82.0" height="282.0"/>
+  <text class="leaf-text" x="1221.0" y="419.0" text-anchor="middle" dominant-baseline="middle">
+    <tspan x="1221.0" dy="0">工</tspan>
+    <tspan x="1221.0" dy="36">艺</tspan>
+    <tspan x="1221.0" dy="36">管</tspan>
+    <tspan x="1221.0" dy="36">理</tspan>
+  </text>
+  <rect class="diagram-box" x="1290.0" y="332.0" width="82.0" height="282.0"/>
+  <text class="leaf-text" x="1331.0" y="419.0" text-anchor="middle" dominant-baseline="middle">
+    <tspan x="1331.0" dy="0">设</tspan>
+    <tspan x="1331.0" dy="36">备</tspan>
+    <tspan x="1331.0" dy="36">管</tspan>
+    <tspan x="1331.0" dy="36">理</tspan>
+  </text>
+  <rect class="diagram-box" x="1400.0" y="332.0" width="82.0" height="282.0"/>
+  <text class="leaf-text" x="1441.0" y="419.0" text-anchor="middle" dominant-baseline="middle">
+    <tspan x="1441.0" dy="0">计</tspan>
+    <tspan x="1441.0" dy="36">件</tspan>
+    <tspan x="1441.0" dy="36">工</tspan>
+    <tspan x="1441.0" dy="36">资</tspan>
+  </text>
+  <rect class="diagram-box" x="1510.0" y="332.0" width="82.0" height="282.0"/>
+  <text class="leaf-text" x="1551.0" y="419.0" text-anchor="middle" dominant-baseline="middle">
+    <tspan x="1551.0" dy="0">报</tspan>
+    <tspan x="1551.0" dy="36">表</tspan>
+    <tspan x="1551.0" dy="36">分</tspan>
+    <tspan x="1551.0" dy="36">析</tspan>
+  </text>
+  <rect class="diagram-box" x="1620.0" y="332.0" width="82.0" height="282.0"/>
+  <text class="leaf-text" x="1661.0" y="419.0" text-anchor="middle" dominant-baseline="middle">
+    <tspan x="1661.0" dy="0">电</tspan>
+    <tspan x="1661.0" dy="36">子</tspan>
+    <tspan x="1661.0" dy="36">看</tspan>
+    <tspan x="1661.0" dy="36">板</tspan>
+  </text>
+  <rect class="diagram-box" x="1730.0" y="332.0" width="82.0" height="282.0"/>
+  <text class="leaf-text" x="1771.0" y="419.0" text-anchor="middle" dominant-baseline="middle">
+    <tspan x="1771.0" dy="0">产</tspan>
+    <tspan x="1771.0" dy="36">品</tspan>
+    <tspan x="1771.0" dy="36">追</tspan>
+    <tspan x="1771.0" dy="36">溯</tspan>
+  </text>
+  <rect class="diagram-box" x="1840.0" y="332.0" width="82.0" height="282.0"/>
+  <text class="leaf-text" x="1881.0" y="419.0" text-anchor="middle" dominant-baseline="middle">
+    <tspan x="1881.0" dy="0">接</tspan>
+    <tspan x="1881.0" dy="36">口</tspan>
+    <tspan x="1881.0" dy="36">集</tspan>
+    <tspan x="1881.0" dy="36">成</tspan>
+  </text>
+  <line class="diagram-line" x1="1496.0" y1="246.0" x2="1496.0" y2="282.0"/>
+  <line class="diagram-line" x1="1111.0" y1="282.0" x2="1881.0" y2="282.0"/>
+  <line class="diagram-line" x1="1111.0" y1="282.0" x2="1111.0" y2="332.0"/>
+  <line class="diagram-line" x1="1221.0" y1="282.0" x2="1221.0" y2="332.0"/>
+  <line class="diagram-line" x1="1331.0" y1="282.0" x2="1331.0" y2="332.0"/>
+  <line class="diagram-line" x1="1441.0" y1="282.0" x2="1441.0" y2="332.0"/>
+  <line class="diagram-line" x1="1551.0" y1="282.0" x2="1551.0" y2="332.0"/>
+  <line class="diagram-line" x1="1661.0" y1="282.0" x2="1661.0" y2="332.0"/>
+  <line class="diagram-line" x1="1771.0" y1="282.0" x2="1771.0" y2="332.0"/>
+  <line class="diagram-line" x1="1881.0" y1="282.0" x2="1881.0" y2="332.0"/>
+</svg>
