@@ -89,6 +89,10 @@ InsightFace Server 使用 `Collection → Person → FaceSample` 的数据结构
 
 **注意：** 人脸特征属于敏感生物识别信息，应取得参与者同意、限制访问并支持删除。官方预训练模型通常限制为非商业研究用途，商业应用需要另行确认授权。
 
+## 实现规划
+
+业务接口、MySQL 绑定表、错误码和部署步骤见 [insightface/人脸识别实现规划.md](insightface/人脸识别实现规划.md)。
+
 ## 参考资料
 
 - [InsightFace Server 中文 README](https://github.com/deepinsight/insightface/blob/master/server/README.zh-CN.md)

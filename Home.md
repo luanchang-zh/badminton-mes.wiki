@@ -37,3 +37,9 @@
 - [生产组织基础资料设计](22-生产组织基础资料设计.md)
 - [前端组件设计规划](23-前端组件设计规划.md)
 - [前后端接口文档](24-前后端接口文档.md)
+
+## 课设专项
+
+- [InsightFace Server 人脸识别课设方案](InsightFace_Server_人脸识别课设方案.md)
+- [人脸识别实现规划](insightface/人脸识别实现规划.md)
+- [LightRAG 课设技术方案](LightRAG_课设技术方案.md)
