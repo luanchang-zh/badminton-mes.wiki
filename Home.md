@@ -42,4 +42,9 @@
 
 - [InsightFace Server 人脸识别课设方案](InsightFace_Server_人脸识别课设方案.md)
 - [人脸识别实现规划](insightface/人脸识别实现规划.md)
+- [人脸识别后续实施计划](insightface/人脸识别后续实施计划.md)
 - [LightRAG 课设技术方案](LightRAG_课设技术方案.md)
+
+## 专业工程实训（第一阶段）
+
+- [第一阶段任务规划与四人分工](phase1-practice/第一阶段任务规划与四人分工.md)
