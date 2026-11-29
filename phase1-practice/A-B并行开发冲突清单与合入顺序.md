@@ -26,6 +26,7 @@
   - [4.8 Gate 6：知识库拆分与性能数据（W5 末）](#48-gate-6知识库拆分与性能数据w5-末)
   - [4.9 Gate 7：冻结（W6）](#49-gate-7冻结w6)
 - [5. 分支与提交规范](#5-分支与提交规范)
+  - [5.4 一个 Gate 内的拆分提交](#54-一个-gate-内的拆分提交)
 - [6. 三条纪律](#6-三条纪律)
 
 ---
@@ -66,8 +67,10 @@
 
 | # | B 的前置动作 | 完成时间 | A 依赖它做什么 | 说明 |
 | :-- | :--- | :--- | :--- | :--- |
-| 5 | MySQL 主从容器就绪 + **从库自己跑一遍 Flyway** | W1~W2 | A 的 `rmi-service`（W2）、`webservice-tomcat`（W3）是**独立数据源的独立进程**，从库没表就查不到数据 | 从库只读账号拿不到 DDL，必须用独立 profile 指向从库 root 跑 `db/migration`，再 `CHANGE REPLICATION SOURCE TO ... SOURCE_AUTO_POSITION=1` |
+| 5 | MySQL 主从容器就绪 + 复制跑通（**从库表结构靠 binlog 重放获得，不从库跑 Flyway**） | W1~W2 | A 的 `webservice-tomcat`（W3）是**独立数据源直连从库的独立进程**，从库没表就查不到数据 | 从库若自己执行 Flyway DDL，会生成主库没有的本地 GTID，导致 `SOURCE_AUTO_POSITION=1` 复制异常。正解：主库跑 Flyway → DDL 进 binlog → 从库 `START REPLICA` 后重放获得表结构。验证步骤见 [4.4 节](#44-gate-2容器编排与跨进程契约w1-第-5-天) |
 | 6 | 读写分离路由接线完成 | W2 末 | A 在 W4 联调「报工 → 计件工资」时，需要证明工资相关查询确实走从库 | A 不必等 B 就能写代码，但**联合验收必须 B 先完成** |
+
+> **关于 `rmi-service` 的数据源**：它连**主库**（计件规则决定工资金额，不能容忍主从延迟），因此不依赖从库就绪，只依赖 B 的 `mysql-master` 可用即可 —— 详见 [3.3](#33--冲突-3计件规则读取路径不一致技术隐患)。
 
 ### 2.3 上游阻塞：C 的 build.gradle
 
@@ -94,10 +97,51 @@
 | :--- | :--- | :--- |
 | `deploy/phase1/docker-compose.phase1.yml` | **A 独占** | B 永不编辑 |
 | `deploy/phase1/*.sh` | **A 独占** | `start-phase1.sh` / `stop-phase1.sh` |
-| `deploy/phase1/mysql/`（`master.cnf` / `slave.cnf` / `init/`） | **B 独占** | A 在 compose 里用目录挂载 `./mysql:/etc/mysql/conf.d:ro`，B 加文件不用碰 compose |
-| `deploy/phase1/nginx/`（`lb-*.conf`） | **B 独占** | A 在 compose 里挂 `./nginx/conf.d:/etc/nginx/conf.d:ro`，同理 |
+| `deploy/phase1/mysql/master/` | **B 独占** | 只挂给 `mysql-master` 的 `/etc/mysql/conf.d` |
+| `deploy/phase1/mysql/slave/` | **B 独占** | 只挂给 `mysql-slave` 的 `/etc/mysql/conf.d` |
+| `deploy/phase1/mysql/init/` | **B 独占** | 只挂给 `mysql-master` 的 `/docker-entrypoint-initdb.d` |
+| `deploy/phase1/nginx/`（`lb-*.conf`）、`deploy/phase1/nginx/conf.d/` | **B 独占** | A 挂载 `./nginx/conf.d:/etc/nginx/conf.d:ro` |
 
 > **硬约束**：A 写 compose 时**必须用目录级 volume 挂载，不能用单文件挂载**。单文件挂载会导致「B 每加一个配置就要找 A 改 compose」，等于变相共享文件。
+
+#### 为什么 `mysql/` 必须再分子目录（不然主从起不来）
+
+MySQL 的 `/etc/mysql/conf.d/*.cnf` 是**按文件名字母序全部加载**。若把 `master.cnf` 和 `slave.cnf` 平铺在同一目录并整目录挂给两个容器：
+
+```text
+master.cnf  → server-id = 1
+slave.cnf   → server-id = 2   ← 字母序在后，覆盖前面的值
+```
+
+结果**两个容器都是 `server-id = 2`**，复制当场失败，且报错只表现为 `Replica_IO_Running: No`，极难定位。
+
+正确布局：
+
+```text
+deploy/phase1/mysql/
+├── master/master.cnf          # 只挂给 mysql-master
+├── slave/slave.cnf            # 只挂给 mysql-slave
+├── init/01-replication.sql    # 只挂给 mysql-master
+└── README.md
+```
+
+对应 compose 片段（A 按此写）：
+
+```yaml
+  mysql-master:
+    volumes:
+      - mysql-master-data:/var/lib/mysql
+      - ./mysql/master:/etc/mysql/conf.d:ro
+      - ./mysql/init:/docker-entrypoint-initdb.d:ro
+
+  mysql-slave:
+    volumes:
+      - mysql-slave-data:/var/lib/mysql
+      - ./mysql/slave:/etc/mysql/conf.d:ro
+      # 从库不挂 init：它不建 repl 账号，表结构靠 binlog 重放获得
+```
+
+这样仍然满足「B 加文件不用 A 改 compose」——往 `mysql/master/` 里加 `zz-tuning.cnf` 无需改 compose，G2 的挂载验证照样通过。
 
 ### 3.2 🔴 冲突 2：`WageSettlementServiceImpl` / `WageSettlementCalculator`
 
@@ -290,10 +334,12 @@ sleep 30 && ls -l logs/
 
 **B 的合并内容**：
 
-1. `deploy/phase1/mysql/master.cnf`、`slave.cnf`、`init/`；
-2. `deploy/phase1/nginx/lb-*.conf`（三套，此时可以是初版）；
+1. `deploy/phase1/mysql/master/master.cnf`、`deploy/phase1/mysql/slave/slave.cnf`、`deploy/phase1/mysql/init/01-replication.sql`、`deploy/phase1/mysql/README.md`；
+2. `deploy/phase1/nginx/lb-*.conf`（三套，此时可以是初版）、`deploy/phase1/nginx/conf.d/.gitkeep`；
 3. `common/datasource/`、`common/cache/` 空骨架（`@ConditionalOnProperty`，默认关）；
 4. `application.yml` 的 `mes.cache.*` / `mes.datasource.*` 块。
+
+> **B 的这项可以提前单独合入**：`deploy/phase1/` 下的配置文件是纯新增文件、位于 B 独占目录、不涉及任何共享文件的改动，因此**不必等 G0/G1**，可在 W1 第 1~2 天合入，让 A 能立刻写 compose。拆分方式见 [5.4 拆分提交](#54-一个-gate-内的拆分提交)。
 
 **准入条件**：
 
@@ -330,12 +376,12 @@ cd ../../backend-java && ./gradlew test
 cd deploy/phase1
 
 # ① 确认 compose 用的是目录挂载，不是单文件挂载
-grep -A2 "mysql-master:" docker-compose.phase1.yml | grep -E "volumes|\.cnf|mysql:"
-# 期望：出现 "./mysql:/etc/mysql/conf.d:ro"
-# 失败：出现 "./mysql/master.cnf:/etc/mysql/conf.d/master.cnf" （单文件挂载，必须整改）
+grep -A4 "mysql-master:" docker-compose.phase1.yml | grep -E "\.cnf|mysql/"
+# 期望：出现 "./mysql/master:/etc/mysql/conf.d:ro"
+# 失败：出现 "./mysql/master/master.cnf:/etc/mysql/conf.d/master.cnf" （单文件挂载，必须整改）
 
-# ② B 新增一个配置片段（模拟真实场景：给从库加一个慢查询阈值）
-cat > mysql/zz-gate2-test.cnf <<'EOF'
+# ② B 往自己的子目录新增一个配置片段（模拟真实场景：给从库加慢查询阈值）
+cat > mysql/slave/zz-gate2-test.cnf <<'EOF'
 [mysqld]
 long_query_time = 0.5
 EOF
@@ -349,8 +395,16 @@ docker compose -f docker-compose.phase1.yml exec mysql-slave \
 # 期望：Value = 0.500000
 
 # ⑤ 清理测试文件
-rm mysql/zz-gate2-test.cnf
+rm mysql/slave/zz-gate2-test.cnf
 docker compose -f docker-compose.phase1.yml restart mysql-slave
+
+# ⑤.1 确认 server-id 没被对方配置覆盖（分目录的根本目的）
+docker compose -f docker-compose.phase1.yml exec mysql-master \
+  mysql -uroot -p"$MYSQL_ROOT_PASSWORD" -e "SELECT @@server_id;"
+# 期望：1
+docker compose -f docker-compose.phase1.yml exec mysql-slave \
+  mysql -uroot -p"$MYSQL_ROOT_PASSWORD" -e "SELECT @@server_id, @@read_only;"
+# 期望：2, 1
 
 # ⑥ Nginx 同理验证
 cat > nginx/lb-zz-test.conf <<'EOF'
@@ -642,6 +696,39 @@ git diff --stat origin/main...HEAD
 ```
 
 **第 3 步是本规范的核心**。如果 `git diff --stat` 里出现别人独占目录的文件，说明越界了，必须拆出去。
+
+---
+
+### 5.4 一个 Gate 内的拆分提交
+
+有的 Gate 里同时包含「零风险新增」和「动共享文件」两类改动。它们不该在同一个 commit 里：前者应该立刻合（解锁别人），后者要等前置 Gate。
+
+| Gate | 可提前合的零风险部分 | 必须等前置条件的部分 | 等谁 |
+| :--- | :--- | :--- | :--- |
+| **G2（B）** | `deploy/phase1/mysql/`、`deploy/phase1/nginx/` 全部配置文件 | `common/datasource/`、`common/cache/` 代码 + `application.yml` 追加 | A 的 G0、C 的 G1 |
+| **G2（A）** | `common/mq/` 的接口与 DTO（不含 AMQP 依赖） | `docker-compose.phase1.yml`、`RabbitMqConfig` | B 的 `mysql/` `nginx/` 配置文件、C 的 G1 |
+| **G3（B）** | 读写分离骨架（`AbstractRoutingDataSource`，`spring-jdbc` 已有） | Memcached 真实实现（需 `xmemcached` 依赖） | C 的 G1 |
+
+**判定标准**（三条全满足就可提前合）：
+
+1. 全是**新增文件**，不改任何已存在文件；
+2. 全部落在**自己的独占目录**内；
+3. **不新增任何 Gradle 依赖**。
+
+**B 的 G2 拆分提交示例**：
+
+```bash
+# 分支一：配置文件（W1 第 1~2 天，立刻合，不等任何人）
+git checkout -b feat/phase1-g2-b-config
+git add deploy/phase1/mysql deploy/phase1/nginx
+git commit -m "feat(phase1-gate2): 新增 MySQL 主从与 Nginx 负载均衡配置基线"
+
+# 分支二：代码骨架（等 A 的 G0 + C 的 G1 合并后再开）
+git checkout -b feat/phase1-g2-b-code
+# common/datasource/ + common/cache/ + application.yml
+```
+
+> **为什么值得拆**：A 的 compose 依赖 B 的挂载目录存在。如果把配置文件压在 G2 一起交，A 在 W1 第 1~4 天写不了 compose，整条链往后推。
 
 ---
 
